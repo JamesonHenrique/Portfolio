@@ -25,7 +25,8 @@ describe('AboutComponent', () => {
     expect(el.querySelectorAll('.about-links a').length).toBe(3);
     expect(el.querySelector('.about-intro')?.textContent).toContain('Curso Bacharelado em Tecnologia da Informação');
     const experience = el.querySelector('#experiencia');
-    expect(experience?.querySelectorAll('li').length).toBe(3);
+    expect(experience?.querySelectorAll('li').length).toBe(4);
+    expect(experience?.textContent).toContain('Entre Mundos Global');
     expect(experience?.textContent).toContain('Wolfacilitates C&M');
     expect(experience?.textContent).toContain('Duarte e Almeida Advogados');
   });

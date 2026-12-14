@@ -11,9 +11,9 @@ export const PT: SiteContent = {
   switchLabel: 'EN',
   switchAria: 'Read in English',
   meta: {
-    title: 'Jameson Henrique | Desenvolvedor Full Stack na Wolfacilitates',
+    title: 'Jameson Henrique | Engenheiro de Software Full Stack',
     description:
-      'Desenvolvedor Full Stack e Responsável por Tecnologia na Wolfacilitates C&M. Cursa Bacharelado em Tecnologia da Informação no IMD/UFRN, com base em Java, Spring Boot, Angular, TypeScript e automações.'
+      'Engenheiro de Software Full Stack e Arquiteto de Soluções na Entre Mundos Global e Responsável por Tecnologia na Wolfacilitates C&M. Cursa BTI no IMD/UFRN, com base em TypeScript, Java, Spring Boot, Angular, Next.js e automações.'
   },
   skipLink: 'Pular para o conteúdo',
   nav: {
@@ -207,18 +207,33 @@ export const PT: SiteContent = {
     cvLink: 'Baixar currículo em PDF',
     experience: [
       {
+        period: 'dez/2026 – atual',
+        role: 'Engenheiro de Software Full Stack e Arquiteto de Soluções',
+        organization: 'Entre Mundos Global',
+        context: 'Remoto · Irlanda',
+        summary:
+          'Condução de Discovery, levantamento de requisitos e definição de arquitetura modular para plataforma internacional de carreiras voltada ao mercado europeu.',
+        highlights: [
+          'Auditoria técnica de protótipos e repositório GitHub, mapeando lacunas de autenticação, pagamentos e controle de créditos.',
+          'Arquitetura em monorepo com Next.js, React, TypeScript, PostgreSQL/Supabase (RLS), Stripe e Resend.',
+          'Definição de controle de acesso (RBAC) para quatro perfis e diretrizes de conformidade LGPD/GDPR.'
+        ],
+        stack: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Supabase', 'Stripe'],
+        current: true
+      },
+      {
         period: 'nov/2026 – atual',
         role: 'Desenvolvedor Full Stack e Responsável por Tecnologia',
         organization: 'Wolfacilitates C&M',
         context: 'Remoto',
         summary:
-          'Planejamento e desenvolvimento de aplicações web, landing pages e sistemas internos, além da estruturação de arquitetura, integrações e operação digital da empresa.',
+          'Arquitetura, desenvolvimento e publicação em produção do CRM operacional Domus Lupi, do painel executivo Project Hub e do site institucional da empresa.',
         highlights: [
-          'Estruturação de um CRM próprio e definição de arquitetura e tecnologias.',
-          'Planejamento de APIs, integrações entre sistemas e avaliação de infraestrutura e custos.',
-          'Definição de testes, segurança, versionamento, implantação e monitoramento.'
+          'Domus Lupi em produção (TypeScript/Node.js/SQLite WAL) com seis motores financeiros, relatórios em PDF, cartões com QR Code, MFA TOTP e +880 testes.',
+          'Segurança e governança com RBAC, isolamento anti-IDOR, reset SMTP e trilha de auditoria imutável em conformidade com a LGPD.',
+          'Deploy endurecido em VPS Linux (Docker, Caddy, Cloudflare WAF/Tunnel/R2) e lançamento do site oficial em Astro, TypeScript e Tailwind CSS.'
         ],
-        stack: ['TypeScript', 'Angular', 'Java', 'Spring Boot', 'APIs REST', 'Docker'],
+        stack: ['TypeScript', 'Node.js', 'SQLite', 'Astro', 'Docker', 'Cloudflare'],
         current: true
       },
       {
@@ -270,10 +285,13 @@ export const PT: SiteContent = {
           'JWT',
           'OAuth2',
           'OpenAPI / Swagger',
+          'Node.js',
           'PostgreSQL',
+          'SQLite',
           'MySQL',
           'MongoDB',
           'Flyway',
+          'Supabase',
           'SQL'
         ]
       },
@@ -282,7 +300,18 @@ export const PT: SiteContent = {
         title: 'Frontend e interfaces',
         context:
           'Aplicações web tipadas com foco em clareza operacional, acessibilidade, consumo de clientes gerados por contrato e renderização otimizada.',
-        items: ['Angular', 'TypeScript', 'JavaScript', 'RxJS', 'Tailwind CSS', 'HTML semântico', 'SSR / Prerender']
+        items: [
+          'Angular',
+          'TypeScript',
+          'Astro',
+          'Next.js',
+          'React',
+          'JavaScript',
+          'RxJS',
+          'Tailwind CSS',
+          'HTML semântico',
+          'SSR / Prerender'
+        ]
       },
       {
         index: '03',
@@ -320,7 +349,7 @@ export const PT: SiteContent = {
     headingEm: 'pra resolver?',
     lead: 'Aberto a conversas técnicas sobre engenharia de software, arquitetura web, integrações e tecnologia.',
     channelsHeading: 'Canais diretos',
-    text: 'Atualmente na Wolfacilitates C&M. Se quiser discutir um projeto, trocar ideias sobre arquitetura ou falar sobre tecnologia, escreva por aqui ou direto pelo e-mail.',
+    text: 'Atuando atualmente na Entre Mundos Global e na Wolfacilitates C&M. Se quiser discutir um projeto, trocar ideias sobre arquitetura ou falar sobre tecnologia, escreva por aqui ou direto pelo e-mail.',
     email: 'E-mail',
     copyEmail: 'Copiar e-mail',
     copiedEmail: 'Copiado',
