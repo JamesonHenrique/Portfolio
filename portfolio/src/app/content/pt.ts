@@ -212,13 +212,24 @@ export const PT: SiteContent = {
         organization: 'Entre Mundos Global',
         context: 'Remoto · Irlanda',
         summary:
-          'Condução de Discovery, levantamento de requisitos e definição de arquitetura modular para plataforma internacional de carreiras voltada ao mercado europeu.',
+          'No Discovery da plataforma de carreiras internacionais, auditei protótipos e o repositório, identifiquei antes da implementação a divergência entre venda avulsa e pacotes anuais com créditos e defini a arquitetura de seis frentes de produto.',
         highlights: [
-          'Auditoria técnica de protótipos e repositório GitHub, mapeando lacunas de autenticação, pagamentos e controle de créditos.',
-          'Arquitetura em monorepo com Next.js, React, TypeScript, PostgreSQL/Supabase (RLS), Stripe e Resend.',
-          'Definição de controle de acesso (RBAC) para quatro perfis e diretrizes de conformidade LGPD/GDPR.'
+          'Levantei requisitos com os fundadores e mapeei lacunas de autenticação, pagamentos, controle de créditos e gestão documental.',
+          'Especifiquei uma arquitetura modular com RBAC para quatro perfis e diretrizes LGPD/GDPR.'
         ],
-        stack: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Supabase', 'Stripe'],
+        stack: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'Tailwind CSS',
+          'GitHub',
+          'PostgreSQL',
+          'Supabase (RLS)',
+          'Stripe',
+          'Resend',
+          'RBAC',
+          'LGPD/GDPR'
+        ],
         current: true
       },
       {
@@ -227,13 +238,51 @@ export const PT: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remoto',
         summary:
-          'Arquitetura, desenvolvimento e publicação em produção da plataforma e CRM operacional Domus Lupi, do painel executivo Wolfacilitates Panorama e do site institucional da empresa.',
+          'Para apoiar a operação e a diretoria da consultoria, publiquei Domus Lupi v2, Wolfacilitates Panorama e wolfacilitates.com. O Domus Lupi v2 opera com seis motores financeiros em centavos, relatórios PDF A4 e cartões QR.',
         highlights: [
-          'Domus Lupi em produção (monorepo TypeScript com NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 e Worker PDF A4) com seis motores financeiros.',
-          'Segurança e governança com Argon2id, AES-GCM, MFA TOTP obrigatório, RBAC, isolamento anti-IDOR, auditoria LGPD e testes com Vitest, Playwright e axe-core.',
-          'Deploy endurecido em VPS Linux (Docker, Caddy, Cloudflare WAF/Tunnel/R2) e lançamento do site oficial em Astro, TypeScript e Tailwind CSS.'
+          'Protegi o acesso e os dados com MFA TOTP obrigatório, Argon2id, AES-GCM, RBAC, controles anti-IDOR e auditoria LGPD.',
+          'Publiquei o Domus Lupi v2 em VPS com Docker e Caddy, Cloudflare WAF/Tunnel/R2, e entreguei o site institucional em Astro.'
         ],
-        stack: ['TypeScript', 'NestJS', 'Fastify', 'React', 'PostgreSQL', 'Drizzle ORM'],
+        stack: [
+          'TypeScript',
+          'Node.js',
+          'pnpm',
+          'Turborepo',
+          'NestJS 11',
+          'Fastify 5',
+          'Drizzle ORM',
+          'PostgreSQL (RLS)',
+          'OpenAPI/Zod',
+          'React 19',
+          'Vite',
+          'Tailwind CSS 4',
+          'TanStack Query',
+          'TanStack Router',
+          'ECharts',
+          'Worker PDF A4',
+          'Argon2id',
+          'AES-GCM',
+          'TOTP',
+          'RBAC',
+          'Anti-IDOR',
+          'SMTP',
+          'Vitest',
+          'Playwright',
+          'axe-core',
+          'VPS Linux',
+          'Docker',
+          'Caddy',
+          'Cloudflare DNS',
+          'Cloudflare WAF',
+          'Cloudflare Tunnel',
+          'Cloudflare Workers',
+          'Cloudflare Access',
+          'Cloudflare R2',
+          'Astro',
+          'Hostinger',
+          'SEO',
+          'LGPD'
+        ],
         current: true
       },
       {
@@ -242,13 +291,27 @@ export const PT: SiteContent = {
         organization: 'Duarte e Almeida Advogados',
         context: 'LegalOps · Departamento de Tecnologia',
         summary:
-          'Manutenção de integrações críticas em produção entre atendimento, CRM, assinatura eletrônica e sistema jurídico via APIs REST e webhooks.',
+          'Para reduzir retrabalho nas integrações jurídicas, auditei 57 cenários (~7.300 execuções/mês), migrei e validei 30 fluxos Make → n8n Cloud e removi 136 segredos. A iniciativa eliminou cerca de cinco retrabalhos manuais por semana.',
         highlights: [
-          'Conversão e validação de 30 automações do Make para n8n Cloud.',
-          'Construção de auditoria diária de tarefas jurídicas com regras refinadas junto à direção e Controladoria.',
-          'Investigação de falhas em atendimento com IA, contratos de dados e fluxos de assinatura e pós-venda.'
+          'Usei Python e Node.js para migrar e validar fluxos que conectavam atendimento, CRM, assinatura eletrônica e gestão jurídica.',
+          'Na auditoria diária de 30–40 protocolos, diagnostiquei a leitura de apenas 100 de 828 registros, mapeei a consulta em nove páginas e identifiquei o limite HTTP 429.',
+          'Investiguei falhas de contratos JSON em fluxos de atendimento com IA, assinatura e pós-venda.'
         ],
-        stack: ['Make', 'n8n', 'APIs REST', 'Webhooks', 'JSON', 'Google Workspace', 'IA aplicada']
+        stack: [
+          'Make',
+          'n8n',
+          'n8n Cloud',
+          'Python',
+          'Node.js',
+          'APIs REST',
+          'Webhooks',
+          'JSON',
+          'CRM',
+          'HTTP 429',
+          'OAuth',
+          'Google Workspace',
+          'IA aplicada'
+        ]
       },
       {
         period: 'jun/2025 – jul/2025',
@@ -256,11 +319,8 @@ export const PT: SiteContent = {
         organization: 'Painel de Máquinas',
         context: 'Projeto sob demanda · Chão de fábrica',
         summary:
-          'Desenvolvimento ponta a ponta (backend e frontend) de painel web para acompanhamento operacional de equipamentos industriais.',
-        highlights: [
-          'Visualização em tempo real organizada por estado operacional das máquinas.',
-          'Sistema colocado em uso direto pelo cliente, eliminando a conferência manual.'
-        ],
+          'Para agilizar o diagnóstico no chão de fábrica, desenvolvi um painel que centraliza os estados das máquinas em tempo real. Com o painel em uso, o cliente reduziu o tempo de diagnóstico em cerca de 40%.',
+        highlights: ['Organizei a visualização por equipamento em operação, parado, em manutenção ou sem operador.'],
         stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MongoDB']
       }
     ]

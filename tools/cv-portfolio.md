@@ -7,25 +7,25 @@
 
 ### Engenheiro de Software Full Stack e Arquiteto de Soluções — Entre Mundos Global | dez/2026 – atual · Remoto (Irlanda)
 
-- **Discovery e auditoria técnica:** conduzi o levantamento de requisitos funcionais e não funcionais com os fundadores e auditei protótipos e repositório GitHub da plataforma de carreiras internacionais, mapeando lacunas de autenticação, pagamentos, controle de créditos e gestão documental.
-- **Arquitetura de soluções e governança:** estruturei arquitetura modular em monorepo (**Next.js, React, TypeScript, Tailwind CSS, PostgreSQL/Supabase com RLS, Stripe e Resend**), definindo controle de acesso (**RBAC**) para quatro perfis, fluxos de agendamento e diretrizes de conformidade **LGPD/GDPR**.
+- No Discovery da plataforma de carreiras internacionais, auditei protótipos e o repositório e identifiquei, antes da implementação, a divergência entre venda avulsa e pacotes anuais com créditos.
+- Transformei os requisitos levantados em uma arquitetura modular para **6 frentes de produto** e **4 perfis RBAC**, com diretrizes de **LGPD/GDPR**.
+^ Next.js · React · TypeScript · Tailwind CSS · PostgreSQL/Supabase (RLS) · Stripe · Resend
 
 ### Desenvolvedor Full Stack e Responsável por Tecnologia — Wolfacilitates C&M | nov/2026 – atual · Remoto
 
-- **Domus Lupi em produção:** arquitetei, desenvolvi e publiquei em produção a plataforma e CRM operacional em monorepo **TypeScript** com **NestJS, Fastify, Drizzle ORM, PostgreSQL (RLS)**, contratos **OpenAPI/Zod**, frontend em **React 19, Vite, Tailwind CSS 4, TanStack Query/Router, ECharts** e **Worker** dedicado para renderização de relatórios **PDF A4**, contemplando seis motores financeiros, questionários dinâmicos e cartões com QR Code.
-- **Segurança, acesso e qualidade:** implementei autenticação com **Argon2id**, criptografia **AES-GCM**, **MFA TOTP** obrigatório, reset de senha via SMTP, **RBAC**, isolamento anti-IDOR e trilha de auditoria imutável (**LGPD**), validados por suítes automatizadas com **Vitest, Playwright e axe-core**.
-- **Infraestrutura e site institucional:** conduzi deploy endurecido em **VPS Linux** com **Docker** e **Caddy**, **Cloudflare** (DNS, WAF, Tunnel e backups/armazenamento no **R2**), painel executivo **Wolfacilitates Panorama** em **Cloudflare Workers** e publicação do site oficial em **Astro, TypeScript e Tailwind CSS** com SEO técnico, acessibilidade e página de privacidade.
+- Para apoiar a operação, a diretoria e a presença digital da consultoria, publiquei **Domus Lupi v2**, **Wolfacilitates Panorama** e **wolfacilitates.com**.
+- No Domus Lupi v2, converti regras de consultoria em **6 motores financeiros** com cálculos em centavos, relatórios **PDF A4** e cartões **QR Code**.
+- Protegi o acesso e os dados com **MFA TOTP**, Argon2id, AES-GCM, RBAC, anti-IDOR e auditoria LGPD. A plataforma roda em VPS com Docker e Caddy, protegida por Cloudflare WAF/Tunnel e com armazenamento R2. O site oficial usa Astro.
 
 ### Estagiário em Desenvolvimento de Automações e Integrações — Duarte e Almeida Advogados · LegalOps | ago/2026 – out/2026
 
-- Mantive e investiguei automações **Make** em produção conectando atendimento, **CRM**, assinatura eletrônica e gestão jurídica via **APIs REST**, **webhooks** e **JSON**; converti e validei **30 automações** para **n8n Cloud**.
-- Participei da construção de auditoria diária de peças e protocolos junto à direção e Controladoria, refinando exceções de revisão, correção e cancelamento para leitura fiel dos relatórios.
-- Diagnostiquei paginação incompleta em consulta de **828 tarefas** que lia apenas **100** (ajuste para **9 páginas** e identificação de erro **HTTP 429**) e analisei falhas de contrato **JSON** (objetos versus strings) em fluxos de atendimento.
-- Acompanhei fluxos de assinatura e pós-venda, conduzi a documentação de diagnóstico e reprocessamento (playbook) e prestei suporte técnico a estações de trabalho, contas **OAuth** e periféricos.
+- Para reduzir retrabalho nas integrações jurídicas, auditei **57 cenários** (~7.300 execuções/mês), removi **136 segredos** e migrei e validei **30 fluxos Make → n8n Cloud** com Python/Node.js. A iniciativa eliminou **~5 retrabalhos manuais por semana**.
+- Na auditoria diária de **30–40 protocolos**, diagnostiquei por que a integração lia apenas **100 de 828 registros**, mapeei a consulta em **9 páginas** e identifiquei o limite **HTTP 429**.
 
 ### Desenvolvedor Full Stack (Freelancer) — Painel de Máquinas | jun/2025 – jul/2025
 
-- Desenvolvi backend em **Spring Boot** e frontend em **Angular/TypeScript** de painel web de monitoramento operacional com persistência em **MongoDB**, organizando estados de operação, parada, manutenção e ausência de operador no chão de fábrica.
+- Para agilizar o diagnóstico no chão de fábrica, desenvolvi um painel que reúne os estados das máquinas em tempo real. O cliente adotou o sistema e reduziu em **~40%** o tempo de diagnóstico.
+^ Java · Spring Boot · Angular · TypeScript · MongoDB
 
 ## Projetos Selecionados
 
@@ -42,10 +42,10 @@
 ## Competências Técnicas
 
 * **Linguagens e Backend:** TypeScript, Node.js, NestJS, Fastify, Java (17/21), Spring Boot (3.5), Spring Security, Spring Data JPA / Hibernate, Python, SQL, APIs REST, WebSocket, OpenAPI/Swagger, Zod, JWT, MFA (TOTP), OAuth2, RBAC, Argon2id, AES-GCM.
-* **Frontend:** React (19), Vite, TanStack Query/Router, Angular (19/22, Standalone, Zoneless, Signals), RxJS, Astro, Next.js, JavaScript, Tailwind CSS, ECharts, HTML5/CSS3.
+* **Frontend:** React (19), Vite, TanStack Query/Router/Table, openapi-fetch, Angular (19/22, Standalone, Zoneless, Signals), RxJS, Astro, Next.js, JavaScript, Tailwind CSS, ECharts, HTML5/CSS3, SEO/GEO.
 * **Banco de Dados:** PostgreSQL (RLS), Drizzle ORM, Flyway, SQLite, MySQL, MongoDB, Supabase.
-* **Automações e Integrações:** Make, n8n, Webhooks, JSON, paginação e retry (HTTP 429), Stripe, Resend, Chrome DevTools Protocol (CDP), Google Workspace, CRM.
-* **Qualidade, Segurança e Infraestrutura:** Vitest, Playwright, JUnit 5, Mockito, Karma, axe-core, Git, GitHub Actions (CI/CD), Turborepo, pnpm, Docker, Caddy, Cloudflare (DNS, WAF, Tunnel, Workers, R2), AWS S3, Linux, Shell Script, LGPD/GDPR.
+* **Automações e Integrações:** Make, n8n Cloud, Webhooks, SMTP, JSON, paginação e retry (HTTP 429), Stripe, Resend, Chrome DevTools Protocol (CDP), Google Workspace, CRM.
+* **Qualidade, Segurança e Infraestrutura:** Vitest, Playwright, JUnit 5, Mockito, Karma, axe-core, Git, GitHub Actions (CI/CD), Pino, Turborepo, pnpm, Docker, Caddy, Cloudflare (DNS, WAF, Tunnel, Workers, Access, R2), Hostinger, AWS S3, Linux, Shell Script, LGPD/GDPR.
 
 ## Formação Acadêmica, Cursos e Idiomas
 

@@ -211,13 +211,24 @@ export const EN: SiteContent = {
         organization: 'Entre Mundos Global',
         context: 'Remote · Ireland',
         summary:
-          'Leading discovery, requirements engineering and modular architecture design for an international career preparation platform focused on the European market.',
+          'During discovery for an international careers platform, I audited the prototypes and repository, caught a mismatch between one-off sales and annual credit packages before implementation, and designed the architecture for six product areas.',
         highlights: [
-          'Audited initial prototypes and GitHub repository, mapping gaps in authentication, payments, credit tracking and document workflows.',
-          'Designed a modular monorepo architecture with Next.js, React, TypeScript, PostgreSQL/Supabase (RLS), Stripe and Resend.',
-          'Defined four-role RBAC access control and LGPD/GDPR compliance guidelines.'
+          'Gathered requirements with the founders and identified gaps in authentication, payments, credit tracking, and document management.',
+          'Specified a modular architecture with role-based access for four profiles and LGPD/GDPR guidelines.'
         ],
-        stack: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Supabase', 'Stripe'],
+        stack: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'Tailwind CSS',
+          'GitHub',
+          'PostgreSQL',
+          'Supabase (RLS)',
+          'Stripe',
+          'Resend',
+          'RBAC',
+          'LGPD/GDPR'
+        ],
         current: true
       },
       {
@@ -226,13 +237,51 @@ export const EN: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remote',
         summary:
-          'Architected, built and shipped to production the Domus Lupi operational CRM platform, the Wolfacilitates Panorama executive dashboard and the company’s official website.',
+          'To support consulting operations, executive reporting, and the company’s public website, I shipped Domus Lupi v2, Wolfacilitates Panorama, and wolfacilitates.com. Domus Lupi v2 runs six financial engines that calculate in integer cents and generates A4 PDF reports and QR cards.',
         highlights: [
-          'Shipped Domus Lupi to production (TypeScript monorepo with NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 and A4 PDF worker) powering six financial engines.',
-          'Implemented Argon2id, AES-GCM encryption, mandatory TOTP MFA, RBAC, anti-IDOR isolation, LGPD audit trails and Vitest/Playwright/axe-core test suites.',
-          'Configured hardened Linux VPS deployment (Docker, Caddy, Cloudflare WAF/Tunnel/R2) and launched the official website in Astro, TypeScript and Tailwind CSS.'
+          'Protected access and data with mandatory TOTP MFA, Argon2id, AES-GCM, RBAC, anti-IDOR controls, and LGPD audit trails.',
+          'Deployed Domus Lupi v2 on a Docker and Caddy VPS with Cloudflare WAF/Tunnel/R2 and shipped the official website in Astro.'
         ],
-        stack: ['TypeScript', 'NestJS', 'Fastify', 'React', 'PostgreSQL', 'Drizzle ORM'],
+        stack: [
+          'TypeScript',
+          'Node.js',
+          'pnpm',
+          'Turborepo',
+          'NestJS 11',
+          'Fastify 5',
+          'Drizzle ORM',
+          'PostgreSQL (RLS)',
+          'OpenAPI/Zod',
+          'React 19',
+          'Vite',
+          'Tailwind CSS 4',
+          'TanStack Query',
+          'TanStack Router',
+          'ECharts',
+          'A4 PDF worker',
+          'Argon2id',
+          'AES-GCM',
+          'TOTP',
+          'RBAC',
+          'Anti-IDOR',
+          'SMTP',
+          'Vitest',
+          'Playwright',
+          'axe-core',
+          'VPS Linux',
+          'Docker',
+          'Caddy',
+          'Cloudflare DNS',
+          'Cloudflare WAF',
+          'Cloudflare Tunnel',
+          'Cloudflare Workers',
+          'Cloudflare Access',
+          'Cloudflare R2',
+          'Astro',
+          'Hostinger',
+          'SEO',
+          'LGPD'
+        ],
         current: true
       },
       {
@@ -241,24 +290,36 @@ export const EN: SiteContent = {
         organization: 'Duarte e Almeida Advogados',
         context: 'LegalOps · Technology Department',
         summary:
-          'Maintained production integrations connecting customer support, CRM, electronic signature and legal software via REST APIs and webhooks.',
+          'To reduce rework in legal integrations, I audited 57 scenarios (~7,300 runs/month), migrated and validated 30 workflows from Make to n8n Cloud, and removed 136 secrets. The work eliminated about five manual rework tasks per week.',
         highlights: [
-          'Converted and validated 30 production workflows from Make to n8n Cloud.',
-          'Co-built a daily legal task audit with business rules refined alongside leadership and Legal Operations.',
-          'Investigated AI support failures, data contracts, electronic signature and post-sale execution flows.'
+          'Used Python and Node.js to migrate and validate workflows connecting customer support, CRM, electronic signatures, and legal software.',
+          'While auditing 30–40 court filings daily, I diagnosed why only 100 of 828 records were read, mapped the query across nine pages, and identified the HTTP 429 rate limit.',
+          'Investigated JSON contract issues in AI support, electronic signature, and post-sale workflows.'
         ],
-        stack: ['Make', 'n8n', 'REST APIs', 'Webhooks', 'JSON', 'Google Workspace', 'Applied AI']
+        stack: [
+          'Make',
+          'n8n',
+          'n8n Cloud',
+          'Python',
+          'Node.js',
+          'REST APIs',
+          'Webhooks',
+          'JSON',
+          'CRM',
+          'HTTP 429',
+          'OAuth',
+          'Google Workspace',
+          'Applied AI'
+        ]
       },
       {
         period: 'Jun 2025 – Jul 2025',
         role: 'Full Stack Developer (Freelance)',
         organization: 'Machine Dashboard',
         context: 'Client engagement · Factory floor',
-        summary: 'Built the backend and frontend of a web monitoring dashboard for industrial equipment operations.',
-        highlights: [
-          'Structured real-time machine visibility grouped by operational status.',
-          'Deployed into direct daily use on the client’s factory floor, replacing manual rounds.'
-        ],
+        summary:
+          'To speed up troubleshooting on the factory floor, I built a dashboard that centralizes real-time machine status. The client adopted it and cut diagnosis time by about 40%.',
+        highlights: ['Grouped machines by status: running, stopped, under maintenance, or without an operator.'],
         stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MongoDB']
       }
     ]
