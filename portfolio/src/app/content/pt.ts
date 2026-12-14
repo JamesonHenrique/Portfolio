@@ -227,7 +227,7 @@ export const PT: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remoto',
         summary:
-          'Arquitetura, desenvolvimento e publicação em produção da plataforma e CRM operacional Domus Lupi, do painel executivo Project Hub e do site institucional da empresa.',
+          'Arquitetura, desenvolvimento e publicação em produção da plataforma e CRM operacional Domus Lupi, do painel executivo Wolfacilitates Panorama e do site institucional da empresa.',
         highlights: [
           'Domus Lupi em produção (monorepo TypeScript com NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 e Worker PDF A4) com seis motores financeiros.',
           'Segurança e governança com Argon2id, AES-GCM, MFA TOTP obrigatório, RBAC, isolamento anti-IDOR, auditoria LGPD e testes com Vitest, Playwright e axe-core.',

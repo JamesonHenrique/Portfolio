@@ -226,7 +226,7 @@ export const EN: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remote',
         summary:
-          'Architected, built and shipped to production the Domus Lupi operational CRM platform, the Project Hub executive dashboard and the company’s official website.',
+          'Architected, built and shipped to production the Domus Lupi operational CRM platform, the Wolfacilitates Panorama executive dashboard and the company’s official website.',
         highlights: [
           'Shipped Domus Lupi to production (TypeScript monorepo with NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 and A4 PDF worker) powering six financial engines.',
           'Implemented Argon2id, AES-GCM encryption, mandatory TOTP MFA, RBAC, anti-IDOR isolation, LGPD audit trails and Vitest/Playwright/axe-core test suites.',

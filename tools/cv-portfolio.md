@@ -14,7 +14,7 @@
 
 - **Domus Lupi em produção:** arquitetei, desenvolvi e publiquei em produção a plataforma e CRM operacional em monorepo **TypeScript** com **NestJS, Fastify, Drizzle ORM, PostgreSQL (RLS)**, contratos **OpenAPI/Zod**, frontend em **React 19, Vite, Tailwind CSS 4, TanStack Query/Router, ECharts** e **Worker** dedicado para renderização de relatórios **PDF A4**, contemplando seis motores financeiros, questionários dinâmicos e cartões com QR Code.
 - **Segurança, acesso e qualidade:** implementei autenticação com **Argon2id**, criptografia **AES-GCM**, **MFA TOTP** obrigatório, reset de senha via SMTP, **RBAC**, isolamento anti-IDOR e trilha de auditoria imutável (**LGPD**), validados por suítes automatizadas com **Vitest, Playwright e axe-core**.
-- **Infraestrutura e site institucional:** conduzi deploy endurecido em **VPS Linux** com **Docker** e **Caddy**, **Cloudflare** (DNS, WAF, Tunnel e backups/armazenamento no **R2**), painel executivo **Project Hub** em **Cloudflare Workers** e publicação do site oficial em **Astro, TypeScript e Tailwind CSS** com SEO técnico, acessibilidade e página de privacidade.
+- **Infraestrutura e site institucional:** conduzi deploy endurecido em **VPS Linux** com **Docker** e **Caddy**, **Cloudflare** (DNS, WAF, Tunnel e backups/armazenamento no **R2**), painel executivo **Wolfacilitates Panorama** em **Cloudflare Workers** e publicação do site oficial em **Astro, TypeScript e Tailwind CSS** com SEO técnico, acessibilidade e página de privacidade.
 
 ### Estagiário em Desenvolvimento de Automações e Integrações — Duarte e Almeida Advogados · LegalOps | ago/2026 – out/2026
 
