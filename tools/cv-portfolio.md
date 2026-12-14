@@ -7,25 +7,29 @@
 
 ### Engenheiro de Software Full Stack e Arquiteto de Soluções — Entre Mundos Global | dez/2026 – atual · Remoto (Irlanda)
 
-- No Discovery da plataforma de carreiras internacionais, auditei protótipos e o repositório e identifiquei, antes da implementação, a divergência entre venda avulsa e pacotes anuais com créditos.
-- Transformei os requisitos levantados em uma arquitetura modular para **6 frentes de produto** e **4 perfis RBAC**, com diretrizes de **LGPD/GDPR**.
-^ Next.js · React · TypeScript · Tailwind CSS · PostgreSQL/Supabase (RLS) · Stripe · Resend
+- **Prevenção de retrabalho comercial e técnico:** no Discovery da plataforma de carreiras internacionais, auditei protótipos e repositório e identifiquei divergência crítica entre venda avulsa e pacotes anuais com créditos antes do código.
+- **Arquitetura modular para 6 frentes de produto:** estruturei requisitos e monorepo (**Next.js, React, TypeScript, Tailwind, PostgreSQL/Supabase RLS, Stripe e Resend**) cobrindo mentorias, entrevistas, currículos, radar de vagas, cursos e tradução.
+- **Segurança e governança LGPD/GDPR:** especifiquei controle **RBAC** para **4 perfis** (admin, especialistas, dev e clientes), webhooks idempotentes, trilha de auditoria e estratégia de testes com **Vitest** e **Playwright**.
 
 ### Desenvolvedor Full Stack e Responsável por Tecnologia — Wolfacilitates C&M | nov/2026 – atual · Remoto
 
-- Para apoiar a operação, a diretoria e a presença digital da consultoria, publiquei **Domus Lupi v2**, **Wolfacilitates Panorama** e **wolfacilitates.com**.
-- No Domus Lupi v2, converti regras de consultoria em **6 motores financeiros** com cálculos em centavos, relatórios **PDF A4** e cartões **QR Code**.
-- Protegi o acesso e os dados com **MFA TOTP**, Argon2id, AES-GCM, RBAC, anti-IDOR e auditoria LGPD. A plataforma roda em VPS com Docker e Caddy, protegida por Cloudflare WAF/Tunnel e com armazenamento R2. O site oficial usa Astro.
+- **Domus Lupi v2 em produção:** tirei do zero e publiquei a plataforma e CRM operacional em monorepo **TypeScript** (**NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, OpenAPI/Zod** e **React 19, Vite, Tailwind 4, TanStack Query/Router, ECharts**).
+- **Motores financeiros e entregas automatizadas:** converti regras da consultoria em **6 motores financeiros** com cálculo exato em centavos, Worker assíncrono para relatórios **PDF A4**, **20 cartões QR Code** e painel executivo **Wolfacilitates Panorama**.
+- **Segurança e qualidade LGPD:** implementei **MFA TOTP** obrigatório, **Argon2id**, criptografia **AES-GCM**, **RBAC**, isolamento anti-IDOR e auditoria imutável, validados por suítes automatizadas com **Vitest, Playwright e axe-core**.
+- **Infraestrutura e site oficial:** conduzi deploy endurecido em **VPS Linux** (**Docker, Caddy**), **Cloudflare** (DNS, WAF, Tunnel, Workers/Access e backups no **R2**) e publiquei **`wolfacilitates.com`** em **Astro** com SEO técnico e acessibilidade.
 
 ### Estagiário em Desenvolvimento de Automações e Integrações — Duarte e Almeida Advogados · LegalOps | ago/2026 – out/2026
 
-- Para reduzir retrabalho nas integrações jurídicas, auditei **57 cenários** (~7.300 execuções/mês), removi **136 segredos** e migrei e validei **30 fluxos Make → n8n Cloud** com Python/Node.js. A iniciativa eliminou **~5 retrabalhos manuais por semana**.
-- Na auditoria diária de **30–40 protocolos**, diagnostiquei por que a integração lia apenas **100 de 828 registros**, mapeei a consulta em **9 páginas** e identifiquei o limite **HTTP 429**.
+- **Migração e auditoria de integrações:** auditei **57 cenários** (~7.300 execuções/mês) conectando CRM, assinatura eletrônica, VoIP, WhatsApp e API bancária; migrei e validei **30 fluxos** do **Make** para o **n8n Cloud** com ferramentas em **Python** e **Node.js**.
+- **Redução de retrabalho em produção:** eliminei **~5 retrabalhos manuais por semana** corrigindo falhas em fluxos de assinatura, processamento de PIX e contratos **JSON** (objetos vs. strings) que quebravam o atendimento.
+- **Correção de paginação e rate limit:** diagnostiquei consulta que lia apenas **100 de 828 registros**, ajustei a coleta para **9 páginas** e tratei o limite **HTTP 429** com backoff adequado.
+- **Blindagem financeira e LGPD:** removi **136 segredos literais** dos workflows, implementei travas de idempotência para PIX e contratos e centralizei o tratamento de falhas com mascaramento de dados pessoais.
+- **Auditoria automatizada e suporte:** automatizei a conferência diária de **30 a 40 protocolos** jurídicos para a Controladoria, redigi playbooks de reprocessamento e prestei suporte N1/N2 a estações, contas **OAuth2** e periféricos.
 
 ### Desenvolvedor Full Stack (Freelancer) — Painel de Máquinas | jun/2025 – jul/2025
 
-- Para agilizar o diagnóstico no chão de fábrica, desenvolvi um painel que reúne os estados das máquinas em tempo real. O cliente adotou o sistema e reduziu em **~40%** o tempo de diagnóstico.
-^ Java · Spring Boot · Angular · TypeScript · MongoDB
+- **40% mais agilidade no diagnóstico:** substituí inspeções manuais no chão de fábrica por um painel em tempo real dos estados de operação, parada, manutenção e ausência de operador.
+- **Arquitetura ponta a ponta:** desenvolvi API REST em **Java/Spring Boot**, persistência operacional em **MongoDB** e frontend reativo em **Angular/TypeScript** (**RxJS** e **Tailwind CSS**).
 
 ## Projetos Selecionados
 
