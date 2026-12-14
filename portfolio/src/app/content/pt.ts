@@ -227,13 +227,13 @@ export const PT: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remoto',
         summary:
-          'Arquitetura, desenvolvimento e publicação em produção do CRM operacional Domus Lupi, do painel executivo Project Hub e do site institucional da empresa.',
+          'Arquitetura, desenvolvimento e publicação em produção da plataforma e CRM operacional Domus Lupi, do painel executivo Project Hub e do site institucional da empresa.',
         highlights: [
-          'Domus Lupi em produção (TypeScript/Node.js/SQLite WAL) com seis motores financeiros, relatórios em PDF, cartões com QR Code, MFA TOTP e +880 testes.',
-          'Segurança e governança com RBAC, isolamento anti-IDOR, reset SMTP e trilha de auditoria imutável em conformidade com a LGPD.',
+          'Domus Lupi em produção (monorepo TypeScript com NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 e Worker PDF A4) com seis motores financeiros.',
+          'Segurança e governança com Argon2id, AES-GCM, MFA TOTP obrigatório, RBAC, isolamento anti-IDOR, auditoria LGPD e testes com Vitest, Playwright e axe-core.',
           'Deploy endurecido em VPS Linux (Docker, Caddy, Cloudflare WAF/Tunnel/R2) e lançamento do site oficial em Astro, TypeScript e Tailwind CSS.'
         ],
-        stack: ['TypeScript', 'Node.js', 'SQLite', 'Astro', 'Docker', 'Cloudflare'],
+        stack: ['TypeScript', 'NestJS', 'Fastify', 'React', 'PostgreSQL', 'Drizzle ORM'],
         current: true
       },
       {
@@ -285,8 +285,11 @@ export const PT: SiteContent = {
           'JWT',
           'OAuth2',
           'OpenAPI / Swagger',
+          'NestJS',
+          'Fastify',
           'Node.js',
           'PostgreSQL',
+          'Drizzle ORM',
           'SQLite',
           'MySQL',
           'MongoDB',
@@ -302,10 +305,11 @@ export const PT: SiteContent = {
           'Aplicações web tipadas com foco em clareza operacional, acessibilidade, consumo de clientes gerados por contrato e renderização otimizada.',
         items: [
           'Angular',
+          'React',
           'TypeScript',
+          'Vite',
           'Astro',
           'Next.js',
-          'React',
           'JavaScript',
           'RxJS',
           'Tailwind CSS',

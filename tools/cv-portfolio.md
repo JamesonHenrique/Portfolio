@@ -1,5 +1,5 @@
 # Jameson Henrique Cruz Sabino
-@ Desenvolvedor Full Stack | TypeScript · Java · Spring Boot · Angular · Next.js · Cloud & Automações
+@ Desenvolvedor Full Stack | TypeScript · Java · Spring Boot · NestJS · React · Angular · Cloud & Automações
 > Natal/RN · atuação remota · (84) 98822-4405 · jameson.henrique.dev@gmail.com
 > linkedin.com/in/jamesonhenrique · github.com/JamesonHenrique
 
@@ -12,9 +12,9 @@
 
 ### Desenvolvedor Full Stack e Responsável por Tecnologia — Wolfacilitates C&M | nov/2026 – atual · Remoto
 
-- **Domus Lupi em produção:** arquitetei, desenvolvi e publiquei em produção o CRM e plataforma operacional em **TypeScript** e **Node.js** com **SQLite (WAL)**, contemplando seis motores financeiros de consultoria em centavos inteiros, questionários dinâmicos, geração de relatórios em **PDF**, cartões visuais com **QR Code**, programa de pontos e cupons.
-- **Segurança, acesso e qualidade:** implementei **MFA TOTP** obrigatório, reset de senha via SMTP, autenticação `scrypt` e **SHA-256**, **RBAC**, isolamento anti-IDOR e trilha de auditoria imutável em conformidade com a **LGPD**, validados por suíte com mais de **880 testes automatizados**.
-- **Infraestrutura e site institucional:** conduzi deploy endurecido em **VPS Linux** com **Docker** e **Caddy**, **Cloudflare** (DNS, WAF, Tunnel e backups criptografados no **R2**), painel executivo **Project Hub** em **Cloudflare Workers** e publicação do site oficial em **Astro, TypeScript e Tailwind CSS** com SEO técnico, acessibilidade e página de privacidade.
+- **Domus Lupi em produção:** arquitetei, desenvolvi e publiquei em produção a plataforma e CRM operacional em monorepo **TypeScript** com **NestJS, Fastify, Drizzle ORM, PostgreSQL (RLS)**, contratos **OpenAPI/Zod**, frontend em **React 19, Vite, Tailwind CSS 4, TanStack Query/Router, ECharts** e **Worker** dedicado para renderização de relatórios **PDF A4**, contemplando seis motores financeiros, questionários dinâmicos e cartões com QR Code.
+- **Segurança, acesso e qualidade:** implementei autenticação com **Argon2id**, criptografia **AES-GCM**, **MFA TOTP** obrigatório, reset de senha via SMTP, **RBAC**, isolamento anti-IDOR e trilha de auditoria imutável (**LGPD**), validados por suítes automatizadas com **Vitest, Playwright e axe-core**.
+- **Infraestrutura e site institucional:** conduzi deploy endurecido em **VPS Linux** com **Docker** e **Caddy**, **Cloudflare** (DNS, WAF, Tunnel e backups/armazenamento no **R2**), painel executivo **Project Hub** em **Cloudflare Workers** e publicação do site oficial em **Astro, TypeScript e Tailwind CSS** com SEO técnico, acessibilidade e página de privacidade.
 
 ### Estagiário em Desenvolvimento de Automações e Integrações — Duarte e Almeida Advogados · LegalOps | ago/2026 – out/2026
 
@@ -41,11 +41,11 @@
 
 ## Competências Técnicas
 
-* **Linguagens e Backend:** Java (17/21), Spring Boot (3.5), Spring Security, Spring Data JPA / Hibernate, TypeScript, Node.js, Python, SQL, APIs REST, WebSocket, OpenAPI/Swagger, JWT, MFA (TOTP), OAuth2, RBAC, `scrypt`, SHA-256.
-* **Frontend:** Angular (19/22, Standalone, Zoneless, Signals), RxJS, React, Astro, Next.js, JavaScript, Tailwind CSS, HTML5/CSS3.
-* **Banco de Dados:** PostgreSQL, SQLite (WAL), MySQL, MongoDB, Flyway, Supabase (RLS).
+* **Linguagens e Backend:** TypeScript, Node.js, NestJS, Fastify, Java (17/21), Spring Boot (3.5), Spring Security, Spring Data JPA / Hibernate, Python, SQL, APIs REST, WebSocket, OpenAPI/Swagger, Zod, JWT, MFA (TOTP), OAuth2, RBAC, Argon2id, AES-GCM.
+* **Frontend:** React (19), Vite, TanStack Query/Router, Angular (19/22, Standalone, Zoneless, Signals), RxJS, Astro, Next.js, JavaScript, Tailwind CSS, ECharts, HTML5/CSS3.
+* **Banco de Dados:** PostgreSQL (RLS), Drizzle ORM, Flyway, SQLite, MySQL, MongoDB, Supabase.
 * **Automações e Integrações:** Make, n8n, Webhooks, JSON, paginação e retry (HTTP 429), Stripe, Resend, Chrome DevTools Protocol (CDP), Google Workspace, CRM.
-* **Qualidade, Segurança e Infraestrutura:** JUnit 5, Mockito, Playwright, Karma, `axe-core`, Git, GitHub Actions (CI/CD), Docker, Caddy, Cloudflare (DNS, WAF, Tunnel, Workers, R2), AWS S3, Linux, Shell Script, LGPD/GDPR.
+* **Qualidade, Segurança e Infraestrutura:** Vitest, Playwright, JUnit 5, Mockito, Karma, axe-core, Git, GitHub Actions (CI/CD), Turborepo, pnpm, Docker, Caddy, Cloudflare (DNS, WAF, Tunnel, Workers, R2), AWS S3, Linux, Shell Script, LGPD/GDPR.
 
 ## Formação Acadêmica, Cursos e Idiomas
 

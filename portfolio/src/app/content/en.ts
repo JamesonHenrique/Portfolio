@@ -226,13 +226,13 @@ export const EN: SiteContent = {
         organization: 'Wolfacilitates C&M',
         context: 'Remote',
         summary:
-          'Architected, built and shipped to production the Domus Lupi operational CRM, the Project Hub executive dashboard and the company’s official website.',
+          'Architected, built and shipped to production the Domus Lupi operational CRM platform, the Project Hub executive dashboard and the company’s official website.',
         highlights: [
-          'Shipped Domus Lupi to production (TypeScript/Node.js/SQLite WAL) featuring six financial engines, PDF reports, QR Code cards, mandatory TOTP MFA and 880+ automated tests.',
-          'Implemented RBAC, anti-IDOR isolation, SMTP password reset and immutable LGPD-compliant audit trails.',
+          'Shipped Domus Lupi to production (TypeScript monorepo with NestJS, Fastify, Drizzle ORM, PostgreSQL RLS, React 19, Vite, Tailwind CSS 4 and A4 PDF worker) powering six financial engines.',
+          'Implemented Argon2id, AES-GCM encryption, mandatory TOTP MFA, RBAC, anti-IDOR isolation, LGPD audit trails and Vitest/Playwright/axe-core test suites.',
           'Configured hardened Linux VPS deployment (Docker, Caddy, Cloudflare WAF/Tunnel/R2) and launched the official website in Astro, TypeScript and Tailwind CSS.'
         ],
-        stack: ['TypeScript', 'Node.js', 'SQLite', 'Astro', 'Docker', 'Cloudflare'],
+        stack: ['TypeScript', 'NestJS', 'Fastify', 'React', 'PostgreSQL', 'Drizzle ORM'],
         current: true
       },
       {
@@ -283,8 +283,11 @@ export const EN: SiteContent = {
           'JWT',
           'OAuth2',
           'OpenAPI / Swagger',
+          'NestJS',
+          'Fastify',
           'Node.js',
           'PostgreSQL',
+          'Drizzle ORM',
           'SQLite',
           'MySQL',
           'MongoDB',
@@ -300,10 +303,11 @@ export const EN: SiteContent = {
           'Strongly typed web applications focused on operational clarity, accessibility, contract-generated API clients and fast prerendered delivery.',
         items: [
           'Angular',
+          'React',
           'TypeScript',
+          'Vite',
           'Astro',
           'Next.js',
-          'React',
           'JavaScript',
           'RxJS',
           'Tailwind CSS',
