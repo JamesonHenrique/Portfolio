@@ -285,8 +285,8 @@ export const SERVICES_PT: ServicesContent = {
   digitalProducts: {
     heading: 'Produtos digitais (download independente)',
     lead: 'Separados dos serviços sob medida: ferramentas prontas para uso imediato com pagamento único e entrega digital protegida.',
-    badge: 'DV01 · LIVE',
-    title: 'NEXUM Freelancer Kit — Calculadora, Orçamento e Proposta Offline',
+    badge: 'Ferramenta offline',
+    title: 'PrecificaKit — Calculadora, Orçamento e Proposta Offline',
     description:
       'Kit offline para estruturar cálculo de preço, margem, taxas e proposta comercial sem mensalidade. Vendido e entregue pela Eduzz.',
     price: 'R$ 29,90',
@@ -509,8 +509,8 @@ export const SERVICES_EN: ServicesContent = {
   digitalProducts: {
     heading: 'Digital products (standalone downloads)',
     lead: 'Separate from custom services: ready-to-use offline tools with one-time checkout and protected digital delivery.',
-    badge: 'DV01 · LIVE',
-    title: 'NEXUM Freelancer Kit — Offline Calculator, Quote & Proposal',
+    badge: 'Offline toolkit',
+    title: 'PrecificaKit — Offline Calculator, Quote & Proposal',
     description:
       'Offline toolkit to structure pricing, margins, fees and commercial proposals with no monthly subscription. Sold and delivered via Eduzz.',
     price: 'R$ 29,90 (BRL)',

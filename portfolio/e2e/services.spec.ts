@@ -10,6 +10,8 @@ test('Services page renders PT/EN catalog, FAQ and opt-in validation without pub
     'href',
     'https://nexum-produtos.netlify.app/oferta.html'
   );
+  await expect(page.locator('.digital-product-card')).toContainText('PrecificaKit');
+  await expect(page.locator('.digital-product-card')).not.toContainText(/DV01|NEXUM/i);
 
   // Form validates missing fields and explicit opt-in consent
   await page.getByRole('button', { name: 'Copiar resumo' }).click();
