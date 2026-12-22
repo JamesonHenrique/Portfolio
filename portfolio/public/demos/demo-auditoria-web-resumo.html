@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>DEMO FICTÍCIA — Scorecard de Auditoria Web (Performance, WCAG &amp; Segurança)</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --line:#334155; --accent:#38bdf8; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --line:#cbd5e1; --accent:#0284c7; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .banner { background: var(--warn); color: #0f172a; font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1rem; text-align: center; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 0.25rem 0 0.4rem; }
+    h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin: 1.25rem 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+    .metric { font-size: 1.85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 0.4rem; }
+    .bar > span { display: block; height: 100%; border-radius: 99px; }
+    .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tag { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; border: 1px solid currentColor; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    button { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.85rem; font-weight: 600; cursor: pointer; }
+    button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+    footer { margin-top: 1.75rem; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="banner" role="region" aria-label="Aviso de demonstração fictícia">
+    DEMO FICTÍCIA · Scorecard ilustrativo para apresentação comercial (Playwright + Lighthouse + axe-core). Nenhum site real auditado aqui.
+  </div>
+  <main>
+    <p class="muted" style="margin:0">NEXUM Service Factory · Auditoria Web Automatizada (MI-SERV01-AUDIT)</p>
+    <h1>Relatório de Auditoria Web — Clínica Exemplo (Fictícia)</h1>
+    <p class="muted">Perfil simulado: mobile (Moto G Power · 4G lento · 4× CPU) · Referência interna: benchmark <strong>100/100/100/100</strong> · Zero scripts externos carregados nesta demo.</p>
+
+    <div class="controls" role="group" aria-label="Alternar cenário fictício">
+      <button type="button" data-mode="before" aria-pressed="true">Antes da correção</button>
+      <button type="button" data-mode="after" aria-pressed="false">Alvo pós-correção</button>
+    </div>
+
+    <section class="grid" aria-label="Indicadores Lighthouse simulados">
+      <div class="card"><div class="muted">Performance</div><div class="metric" id="m-perf">52</div><div class="bar"><span id="b-perf" style="width:52%;background:var(--bad)"></span></div></div>
+      <div class="card"><div class="muted">Acessibilidade (WCAG)</div><div class="metric" id="m-a11y">74</div><div class="bar"><span id="b-a11y" style="width:74%;background:var(--warn)"></span></div></div>
+      <div class="card"><div class="muted">Boas práticas</div><div class="metric" id="m-bp">79</div><div class="bar"><span id="b-bp" style="width:79%;background:var(--warn)"></span></div></div>
+      <div class="card"><div class="muted">SEO</div><div class="metric" id="m-seo">85</div><div class="bar"><span id="b-seo" style="width:85%;background:var(--ok)"></span></div></div>
+    </section>
+
+    <section class="card" style="margin-bottom:1rem">
+      <h2>Achados críticos verificáveis (Playwright + axe-core)</h2>
+      <table>
+        <thead><tr><th>Severidade</th><th>Área</th><th>Achado ilustrativo</th><th>Ação prática</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Guardrails técnicos da arquitetura (produção)</h2>
+      <ul class="muted" style="margin:0;padding-left:1.2rem">
+        <li><strong>Anti-SSRF obrigatório:</strong> validação DNS pré-navegação bloqueando <code>127.0.0.0/8</code>, <code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>, <code>169.254/16</code>, <code>::1</code> e <code>fc00::/7</code>.</li>
+        <li><strong>Isolamento Docker:</strong> <code>--disable-dev-shm-usage</code> + <code>shm_size: 1gb</code>, usuário não-root, limite de memória e reciclagem do worker a cada 50 jobs.</li>
+        <li><strong>Entrega automatizada:</strong> scorecard privado + PDF (<code>page.pdf()</code>) + resumo acionável no n8n com chave de idempotência e backup diário.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Exemplo 100% fictício criado por NEXUM Service Factory. Não representa resultado garantido de SEO, tráfego ou conversão.
+    </footer>
+  </main>
+  <script>
+    const DATA = {
+      before: {
+        scores: { perf: [52, 'var(--bad)'], a11y: [74, 'var(--warn)'], bp: [79, 'var(--warn)'], seo: [85, 'var(--ok)'] },
+        rows: [
+          ['bad', 'Alta', 'LCP 4,8 s', 'Imagem hero sem WebP/preload e 3 pixels pré-consentimento.', 'Comprimir hero, lazy-load abaixo da dobra e carregar pixels só após consentimento.'],
+          ['warn', 'Média', 'WCAG 2.1 AA', 'Contraste insuficiente em botões secundários e campos sem <label>.', 'Ajustar contraste ≥ 4.5:1 e vincular labels/foco visível.'],
+          ['warn', 'Média', 'CLS 0,24', 'Banner sem altura reservada desloca o botão de orçamento.', 'Definir width/height e espaço reservado no CSS.'],
+          ['ok', 'Info', 'Segurança', 'Widget de chat terceiro carregado antes do consentimento.', 'Carregar sob interação ou após aceite explícito.']
+        ]
+      },
+      after: {
+        scores: { perf: [96, 'var(--ok)'], a11y: [98, 'var(--ok)'], bp: [100, 'var(--ok)'], seo: [98, 'var(--ok)'] },
+        rows: [
+          ['ok', 'Resolvido', 'LCP 1,6 s', 'Hero otimizado em WebP com dimensões explícitas e zero script bloqueante.', 'Monitorar regressões a cada deploy.'],
+          ['ok', 'Resolvido', 'WCAG 2.1 AA', '0 violações axe-core nos seletores testados (teclado + contraste).', 'Manter checagem no CI.'],
+          ['ok', 'Resolvido', 'CLS 0,01', 'Layout estável em mobile 390 px e desktop.', 'Validar ao adicionar banners futuros.'],
+          ['ok', 'Resolvido', 'Segurança', 'Carregamento diferido respeitando consentimento do visitante.', 'Rever headers CSP e TLS.']
+        ]
+      }
+    };
+    const render = (mode) => {
+      const d = DATA[mode];
+      for (const [k, [v, c]] of Object.entries(d.scores)) {
+        document.getElementById('m-' + k).textContent = v;
+        const bar = document.getElementById('b-' + k);
+        bar.style.width = v + '%'; bar.style.background = c;
+      }
+      document.getElementById('rows').innerHTML = d.rows.map(([cls, sev, area, desc, fix]) =>
+        `<tr><td><span class="tag ${cls}">${sev}</span></td><td><strong>${area}</strong></td><td>${desc}</td><td>${fix}</td></tr>`
+      ).join('');
+      document.querySelectorAll('button[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    };
+    document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => render(b.dataset.mode)));
+    render('before');
+  </script>
+</body>
+</html>

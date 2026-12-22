@@ -21,6 +21,7 @@ export const EN: SiteContent = {
     menuClose: 'Close menu',
     inicio: 'Home',
     projetos: 'Work',
+    servicos: 'Services',
     sobre: 'About',
     experiencia: 'Experience',
     skills: 'Capabilities',

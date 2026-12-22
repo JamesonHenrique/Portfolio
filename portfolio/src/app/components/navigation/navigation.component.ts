@@ -27,15 +27,19 @@ export class NavigationComponent {
   readonly menuOpen = signal(false);
   readonly scrollProgress = signal(0);
 
-  /** Route-aware language switch: keeps visitors on the equivalent case study when switching languages. */
+  /** Route-aware language switch: keeps visitors on the equivalent case study or services page when switching languages. */
   readonly otherLangPath = computed(() => {
     const clean = this.currentPath().split(/[?#]/)[0];
+    if (clean === '/servicos') return '/en/services';
+    if (clean === '/en/services') return '/servicos';
     const ptCase = /^\/projetos\/([^/]+)$/.exec(clean);
     if (ptCase) return `/en/projects/${ptCase[1]}`;
     const enCase = /^\/en\/projects\/([^/]+)$/.exec(clean);
     if (enCase) return `/projetos/${enCase[1]}`;
     return this.c().otherHome;
   });
+
+  readonly servicesPath = computed(() => (this.c().lang === 'en' ? '/en/services' : '/servicos'));
 
   constructor() {
     const destroyRef = inject(DestroyRef);
