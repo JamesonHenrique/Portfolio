@@ -11,8 +11,6 @@ export interface ServiceOffer {
   referencePrice: string;
   includes: string[];
   excludes: string[];
-  demoUrl?: string;
-  demoLabel?: string;
 }
 
 export interface ServiceFaqItem {
@@ -36,7 +34,6 @@ export interface ServicesContent {
   title: string;
   subtitle: string;
   primaryCta: string;
-  secondaryCta: string;
   transparencyNote: string;
   offersHeading: string;
   offersLead: string;
@@ -95,7 +92,6 @@ export const SERVICES_PT: ServicesContent = {
   subtitle:
     'Trabalho independente com escopo fechado, entregáveis verificáveis, custos de terceiros transparentes e zero promessa de resultado mágico. Ideal para pequenas empresas, profissionais e agências.',
   primaryCta: 'Solicitar orçamento',
-  secondaryCta: 'Ver demo de diagnóstico',
   transparencyNote:
     'Atendimento independente (pessoal). Custos de infraestrutura, domínios e APIs oficiais (ex.: Meta Cloud API, OpenAI, VPS) são sempre pagos diretamente pelo cliente na própria conta.',
   offersHeading: 'Catálogo de serviços',
@@ -129,9 +125,7 @@ export const SERVICES_PT: ServicesContent = {
       excludes: [
         'Implementação automática das correções (orçada à parte se desejar).',
         'Garantia de faturamento ou posição #1 em buscadores.'
-      ],
-      demoUrl: '/demos/demo-auditoria-web-resumo.html',
-      demoLabel: 'Ver demo fictícia'
+      ]
     },
     {
       id: 'auditoria-docker-n8n',
@@ -320,7 +314,6 @@ export const SERVICES_EN: ServicesContent = {
   subtitle:
     'Independent engineering with fixed scope, verifiable deliverables, transparent third-party costs, and no inflated promises. Built for small businesses, solo founders and agencies.',
   primaryCta: 'Request a quote',
-  secondaryCta: 'View audit demo',
   transparencyNote:
     'Independent personal services. Hosting, domains and official API fees (e.g. Meta Cloud API, OpenAI, VPS) are always paid directly by the client in their own account.',
   offersHeading: 'Service catalog',
@@ -352,9 +345,7 @@ export const SERVICES_EN: ServicesContent = {
       excludes: [
         'Automatic implementation of fixes (quoted separately if needed).',
         'Guaranteed revenue or #1 search rankings.'
-      ],
-      demoUrl: '/demos/demo-auditoria-web-resumo.html',
-      demoLabel: 'View fictional demo'
+      ]
     },
     {
       id: 'auditoria-docker-n8n',

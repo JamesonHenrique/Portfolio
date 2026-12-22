@@ -1,13 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('Services page renders PT/EN catalog, demo link, FAQ and opt-in validation', async ({ page }) => {
+test('Services page renders PT/EN catalog, FAQ and opt-in validation without public demo link', async ({ page }) => {
   await page.goto('/servicos');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Automação, web e auditoria técnica');
   await expect(page.locator('.offer-card')).toHaveCount(6);
-  await expect(page.getByRole('link', { name: 'Ver demo fictícia' })).toHaveAttribute(
-    'href',
-    '/demos/demo-auditoria-web-resumo.html'
-  );
+  await expect(page.locator('a[href*="demo-auditoria-web-resumo"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Ver demo de diagnóstico|Ver demo fictícia/i })).toHaveCount(0);
 
   // Form validates missing fields and explicit opt-in consent
   await page.getByRole('button', { name: 'Copiar resumo' }).click();
