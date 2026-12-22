@@ -70,6 +70,17 @@ export interface ServicesContent {
     directEmailLabel: string;
     directEmail: string;
   };
+  digitalProducts: {
+    heading: string;
+    lead: string;
+    badge: string;
+    title: string;
+    description: string;
+    price: string;
+    ctaLabel: string;
+    ctaUrl: string;
+    note: string;
+  };
   faqHeading: string;
   faqs: ServiceFaqItem[];
 }
@@ -270,6 +281,18 @@ export const SERVICES_PT: ServicesContent = {
     mailtoReady: 'Resumo pronto! Se o cliente de e-mail não abrir automaticamente, use "Copiar resumo".',
     directEmailLabel: 'E-mail comercial direto',
     directEmail: 'jameson.henrique.dev@gmail.com'
+  },
+  digitalProducts: {
+    heading: 'Produtos digitais (download independente)',
+    lead: 'Separados dos serviços sob medida: ferramentas prontas para uso imediato com pagamento único e entrega digital protegida.',
+    badge: 'DV01 · LIVE',
+    title: 'NEXUM Freelancer Kit — Calculadora, Orçamento e Proposta Offline',
+    description:
+      'Kit offline para estruturar cálculo de preço, margem, taxas e proposta comercial sem mensalidade. Vendido e entregue pela Eduzz.',
+    price: 'R$ 29,90',
+    ctaLabel: 'Ver catálogo de produtos',
+    ctaUrl: 'https://nexum-produtos.netlify.app/oferta.html',
+    note: 'A compra do kit não inclui serviço personalizado nem gera contato comercial automático.'
   },
   faqHeading: 'Perguntas frequentes',
   faqs: [
@@ -482,6 +505,18 @@ export const SERVICES_EN: ServicesContent = {
     mailtoReady: 'Brief ready! If your email client did not open, click "Copy brief".',
     directEmailLabel: 'Direct business email',
     directEmail: 'jameson.henrique.dev@gmail.com'
+  },
+  digitalProducts: {
+    heading: 'Digital products (standalone downloads)',
+    lead: 'Separate from custom services: ready-to-use offline tools with one-time checkout and protected digital delivery.',
+    badge: 'DV01 · LIVE',
+    title: 'NEXUM Freelancer Kit — Offline Calculator, Quote & Proposal',
+    description:
+      'Offline toolkit to structure pricing, margins, fees and commercial proposals with no monthly subscription. Sold and delivered via Eduzz.',
+    price: 'R$ 29,90 (BRL)',
+    ctaLabel: 'View product catalog',
+    ctaUrl: 'https://nexum-produtos.netlify.app/oferta.html',
+    note: 'Purchasing the kit does not include custom engineering or automatic outreach.'
   },
   faqHeading: 'Frequently asked questions',
   faqs: [

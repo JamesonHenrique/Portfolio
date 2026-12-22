@@ -6,6 +6,10 @@ test('Services page renders PT/EN catalog, FAQ and opt-in validation without pub
   await expect(page.locator('.offer-card')).toHaveCount(6);
   await expect(page.locator('a[href*="demo-auditoria-web-resumo"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Ver demo de diagnóstico|Ver demo fictícia/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Ver catálogo de produtos' })).toHaveAttribute(
+    'href',
+    'https://nexum-produtos.netlify.app/oferta.html'
+  );
 
   // Form validates missing fields and explicit opt-in consent
   await page.getByRole('button', { name: 'Copiar resumo' }).click();

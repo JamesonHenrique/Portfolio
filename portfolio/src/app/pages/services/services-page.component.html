@@ -179,6 +179,30 @@
       </form>
     </section>
 
+    <section class="services-section" aria-labelledby="digital-products-heading">
+      <h2 id="digital-products-heading" class="services-h2">{{ c.digitalProducts.heading }}</h2>
+      <p class="services-lead">{{ c.digitalProducts.lead }}</p>
+      <article class="digital-product-card ed-surface">
+        <div class="digital-product-copy">
+          <span class="ed-index">{{ c.digitalProducts.badge }}</span>
+          <h3 class="offer-title">{{ c.digitalProducts.title }}</h3>
+          <p class="offer-subtitle">{{ c.digitalProducts.description }}</p>
+          <p class="mono-meta privacy-hint">{{ c.digitalProducts.note }}</p>
+        </div>
+        <div class="digital-product-action">
+          <span class="offer-price">{{ c.digitalProducts.price }}</span>
+          <a
+            [href]="c.digitalProducts.ctaUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            {{ c.digitalProducts.ctaLabel }}
+          </a>
+        </div>
+      </article>
+    </section>
+
     <section class="services-section" aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="services-h2">{{ c.faqHeading }}</h2>
       <div class="faq-list">
