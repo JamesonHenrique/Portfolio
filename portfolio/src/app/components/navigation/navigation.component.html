@@ -17,16 +17,6 @@
           {{ c().nav[item.label] }}
         </a>
       }
-      <a
-        [routerLink]="servicesPath()"
-        class="nav-item"
-        [class.nav-item-active]="currentPath().startsWith('/servicos') || currentPath().startsWith('/en/services')"
-        [attr.aria-current]="
-          currentPath().startsWith('/servicos') || currentPath().startsWith('/en/services') ? 'page' : null
-        "
-      >
-        {{ c().nav.servicos }}
-      </a>
     </nav>
 
     <div class="header-actions">
@@ -79,19 +69,6 @@
             {{ c().nav[item.label] }}
           </a>
         }
-        <a
-          [routerLink]="servicesPath()"
-          class="mobile-nav-item"
-          [class.mobile-nav-item-active]="
-            currentPath().startsWith('/servicos') || currentPath().startsWith('/en/services')
-          "
-          [attr.aria-current]="
-            currentPath().startsWith('/servicos') || currentPath().startsWith('/en/services') ? 'page' : null
-          "
-          (click)="closeMenu()"
-        >
-          {{ c().nav.servicos }}
-        </a>
       </div>
     </nav>
   }

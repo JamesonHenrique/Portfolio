@@ -110,7 +110,6 @@ export interface SiteContent {
     menuClose: string;
     inicio: string;
     projetos: string;
-    servicos: string;
     sobre: string;
     experiencia: string;
     skills: string;

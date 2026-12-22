@@ -207,7 +207,7 @@ test('fixed header navigation reaches the home section from a case study', async
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(drawer).toBeVisible();
-    await expect(drawer.getByRole('link')).toHaveText(['Trabalhos', 'Sobre', 'Experiência', 'Contato', 'Serviços']);
+    await expect(drawer.getByRole('link')).toHaveText(['Trabalhos', 'Sobre', 'Experiência', 'Contato']);
     await page.keyboard.press('Escape');
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await expect(drawer).toBeHidden();
@@ -359,7 +359,5 @@ test('security headers and the sitemap expose the expected configuration', async
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const urls = Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url).sort();
-  expect(urls).toEqual(
-    [...ROUTES.map((route) => ORIGIN + route.path), ORIGIN + '/servicos', ORIGIN + '/en/services'].sort()
-  );
+  expect(urls).toEqual(ROUTES.map((route) => ORIGIN + route.path).sort());
 });
