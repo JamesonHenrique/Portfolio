@@ -1,0 +1,347 @@
+---
+import type { WorkItem } from '../content/types';
+
+interface Props {
+  work: WorkItem;
+  noJsSummary: string;
+}
+
+const { work, noJsSummary } = Astro.props;
+
+// Desktop canvases follow the proportion of each print, within limits that keep the back readable.
+const ratio = Math.min(Math.max(work.imageWidth / work.imageHeight, 1.6), 1.9).toFixed(3);
+---
+
+<div class={`work work--${work.variant}`} data-work>
+  <div class="work__stage" style={`--ratio: ${ratio}`}>
+    <div class="work__shadow" aria-hidden="true"></div>
+    <div class="work__canvas" id={`work-${work.id}`} data-work-canvas>
+      <div class="face face--front" data-face="front">
+        <img
+          src={work.image}
+          alt={work.imageAlt}
+          width={work.imageWidth}
+          height={work.imageHeight}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <div class="face face--back" data-face="back" inert aria-hidden="true">
+        <p class="face__lead">{work.backLead}</p>
+        <ul class="layers">
+          {work.layers.map((layer) => (
+            <li>
+              <b>{layer.label}</b>
+              <span>{layer.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <details class="work-nojs">
+    <summary>{noJsSummary}</summary>
+    <p class="lead">{work.backLead}</p>
+    <ul class="layers">
+      {work.layers.map((layer) => (
+        <li>
+          <b>{layer.label}</b>
+          <span>{layer.detail}</span>
+        </li>
+      ))}
+    </ul>
+  </details>
+</div>
+
+<style>
+  .work {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  /* Hidden to the eye only: the image text stays available while the screen is on its way. */
+  .work:global(.is-awaiting) .work__stage {
+    opacity: 0;
+  }
+
+  .work__stage {
+    position: relative;
+    perspective: 2200px;
+  }
+
+  /* The wall shadow is separate from the faces so it can narrow and drop while the work turns. */
+  .work__shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-canvas);
+    box-shadow: var(--shadow-canvas);
+  }
+
+  /* Both faces share one grid cell, so a long back can grow the canvas instead of being cut. */
+  .work__canvas {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: var(--ratio);
+    transform-style: preserve-3d;
+    transition:
+      transform var(--duration-turn) var(--ease-turn),
+      rotate var(--duration-room) var(--ease-out);
+  }
+
+  :global(html.js) .work__canvas {
+    cursor: pointer;
+  }
+
+  .work:global(.is-turned) .work__canvas {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-canvas);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Light falling off the surface halfway through the turn. */
+  .face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .face--front {
+    background: var(--color-ink);
+  }
+
+  .face--front img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .work--agent .face--front img {
+    object-position: left top;
+  }
+
+  .work--social .face--front img {
+    object-position: 98% top;
+  }
+
+  /* Back of the canvas: woven linen on a mitred wooden stretcher. */
+  .face--back {
+    /* Not a scroll container: its content must be able to stretch the canvas. */
+    overflow: visible;
+    --frame: clamp(10px, 2.4cqi, 22px);
+    --brace: clamp(20px, 5cqi, 40px);
+    --wood-lit: color-mix(in srgb, var(--color-wood) 84%, var(--color-white));
+    --wood-shade: color-mix(in srgb, var(--color-wood) 80%, var(--color-ink));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: clamp(1rem, 4cqi, 2.25rem);
+    color: var(--color-ink);
+    background:
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 5%, transparent) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-white) 16%, transparent) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 2%, transparent) 0 2px, transparent 2px 11px),
+      var(--color-linen);
+    border: var(--frame) solid var(--color-wood);
+    border-top-color: var(--wood-lit);
+    border-bottom-color: var(--wood-shade);
+    /* Inner bead where the canvas folds over the stretcher. */
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 45%, transparent),
+      inset 0 10px 18px -10px color-mix(in srgb, var(--color-ink) 55%, transparent);
+    transform: rotateY(180deg);
+  }
+
+  /* The four corner wedges sit on top of the bead. */
+  .face--back::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, var(--wood-lit) 0 50%, transparent 50%) left top,
+      linear-gradient(225deg, var(--color-wood) 0 50%, transparent 50%) right top,
+      linear-gradient(45deg, var(--color-wood) 0 50%, transparent 50%) left bottom,
+      linear-gradient(315deg, var(--wood-shade) 0 50%, transparent 50%) right bottom;
+    background-size: var(--brace) var(--brace);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .face__lead {
+    position: relative;
+    max-width: 30ch;
+    font-size: clamp(1.0625rem, 3.6cqi, 1.875rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .layers {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    list-style: none;
+  }
+
+  .layers li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0 var(--space-2);
+    padding-top: var(--space-1);
+    line-height: 1.4;
+    border-top: 1.5px solid color-mix(in srgb, currentColor 32%, transparent);
+  }
+
+  .layers b {
+    font-weight: 600;
+  }
+
+  .work-nojs {
+    margin-top: var(--space-3);
+  }
+
+  :global(html.js) .work-nojs {
+    display: none;
+  }
+
+  .work-nojs summary {
+    width: fit-content;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+
+  .work-nojs .lead {
+    margin-block: var(--space-3) var(--space-2);
+  }
+
+  /* Two identical animations under different names, so each new state replays the lift. */
+  @media (prefers-reduced-motion: no-preference) {
+    .work:global(.is-turned) .work__canvas {
+      animation: work-lift-out var(--duration-turn) var(--ease-turn);
+    }
+
+    .work:global(.has-turned:not(.is-turned)) .work__canvas {
+      animation: work-lift-back var(--duration-turn) var(--ease-turn);
+    }
+
+    .work:global(.is-turned) .work__shadow {
+      animation: work-shadow-out var(--duration-turn) var(--ease-turn);
+    }
+
+    .work:global(.has-turned:not(.is-turned)) .work__shadow {
+      animation: work-shadow-back var(--duration-turn) var(--ease-turn);
+    }
+
+    .work:global(.is-turned) .face::after {
+      animation: work-shade-out var(--duration-turn) var(--ease-turn);
+    }
+
+    .work:global(.has-turned:not(.is-turned)) .face::after {
+      animation: work-shade-back var(--duration-turn) var(--ease-turn);
+    }
+  }
+
+  /* A slight give under the pointer hints that there is something behind. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) .work__stage:hover .work__canvas {
+      rotate: y -5deg;
+    }
+  }
+
+  @keyframes work-lift-out {
+    50% { translate: 0 -12px 90px; }
+  }
+
+  @keyframes work-lift-back {
+    50% { translate: 0 -12px 90px; }
+  }
+
+  @keyframes work-shadow-out {
+    50% {
+      translate: 0 34px;
+      scale: 0.42 1;
+      background-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+      filter: blur(22px);
+    }
+  }
+
+  @keyframes work-shadow-back {
+    50% {
+      translate: 0 34px;
+      scale: 0.42 1;
+      background-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+      filter: blur(22px);
+    }
+  }
+
+  @keyframes work-shade-out {
+    50% { opacity: 0.38; }
+  }
+
+  @keyframes work-shade-back {
+    50% { opacity: 0.38; }
+  }
+
+  @container (max-width: 30rem) {
+    .layers li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .face__lead {
+      font-size: 1rem;
+    }
+
+    .face--back .layers {
+      font-size: var(--text-small);
+    }
+  }
+
+  /* Narrower canvases keep the feed rather than the side column. */
+  @media (max-width: 1100px) {
+    .work--social .face--front img {
+      object-position: 38% top;
+    }
+  }
+
+  @media (min-width: 861px) and (max-width: 1100px) {
+    .work__canvas {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .work__canvas {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .work__canvas {
+      aspect-ratio: 4 / 5;
+    }
+
+    .work--factory .face--front img {
+      object-position: 28% top;
+    }
+  }
+</style>

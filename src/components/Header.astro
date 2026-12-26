@@ -1,0 +1,131 @@
+---
+import type { SiteContent } from '../content/types';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const links = [
+  { href: '#obras', label: content.nav.works },
+  { href: '#sobre', label: content.nav.about },
+  { href: '#trajetoria', label: content.nav.timeline },
+  { href: '#contato', label: content.nav.contact },
+];
+---
+
+<header class="header">
+  <a class="skip-link" href="#conteudo">{content.skipLink}</a>
+  <a class="header__brand" href={content.path}>{content.brand}</a>
+  <div class="header__end">
+    <nav aria-label={content.nav.label}>
+      <ul class="header__links">
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a
+      class="header__language"
+      href={content.alternatePath}
+      hreflang={content.alternateLocale}
+      lang={content.alternateLocale}
+    >{content.alternateLabel}</a>
+  </div>
+</header>
+
+<script>
+  import '../scripts/motion';
+</script>
+
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: var(--space-1);
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-white);
+    background: var(--color-ink);
+    border-radius: var(--radius-control);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    outline-color: var(--color-ink);
+    transform: none;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .header__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .header__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    list-style: none;
+  }
+
+  .header__links a,
+  .header__language {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+  }
+
+  .header__links a:hover {
+    text-decoration: underline;
+  }
+
+  .header__language {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding-inline: 0.875rem;
+    font-weight: 600;
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: var(--radius-control);
+  }
+
+  .header__language:hover {
+    border-color: currentColor;
+  }
+
+  @media (max-width: 480px) {
+    .header__end {
+      width: 100%;
+      justify-content: space-between;
+      gap: var(--space-1);
+    }
+
+    .header__links {
+      gap: 0 var(--space-2);
+      font-size: 0.9375rem;
+    }
+  }
+</style>
