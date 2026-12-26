@@ -20,7 +20,7 @@
         </div>
       </div>
 
-      <figure class="polaroid">
+      <figure class="polaroid" appReveal>
         <img src="/about-me.jpg" width="200" height="200" [alt]="c().about.photoAlt" />
         <figcaption>{{ c().about.photoCaption }}</figcaption>
       </figure>
@@ -30,7 +30,7 @@
       <h3 id="experience-heading">{{ c().about.experienceHeading }}</h3>
       <ol>
         @for (item of c().about.experience; track item.organization) {
-          <li>
+          <li appReveal>
             <p class="experience-period">{{ item.period }}</p>
             <div>
               <h4>{{ item.organization }}</h4>
@@ -39,17 +39,20 @@
                 <ul class="experience-results">
                   @for (result of item.results; track result.label) {
                     <li>
-                      <strong>{{ result.value }}</strong> <span>{{ result.label }}</span>
+                      <strong>{{ result.value }}</strong> {{ result.label }}
                     </li>
                   }
                 </ul>
               }
-              <p class="experience-summary">{{ item.summary }}</p>
-              <ul class="experience-highlights">
-                @for (highlight of item.highlights; track highlight) {
-                  <li>{{ highlight }}</li>
-                }
-              </ul>
+              <details>
+                <summary>{{ c().about.moreLabel }}</summary>
+                <p class="experience-summary">{{ item.summary }}</p>
+                <ul class="experience-highlights">
+                  @for (highlight of item.highlights; track highlight) {
+                    <li>{{ highlight }}</li>
+                  }
+                </ul>
+              </details>
             </div>
           </li>
         }

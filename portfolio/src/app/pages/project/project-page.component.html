@@ -62,7 +62,7 @@
       </dl>
     </header>
 
-    <figure class="case-figure">
+    <figure class="case-figure" appReveal>
       <div
         class="case-frame"
         [class.tone-gold]="page.slug === 'oportunizavaga'"
@@ -96,7 +96,7 @@
       </aside>
     }
 
-    <section class="case-section">
+    <section class="case-section" appReveal>
       <h2 class="case-h2"><span class="ed-index">01</span> {{ c.projectPage.problemHeading }}</h2>
       <div class="case-prose">
         @for (paragraph of page.intro; track $index) {
@@ -105,7 +105,7 @@
       </div>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" appReveal>
       <h2 class="case-h2"><span class="ed-index">02</span> {{ page.architectureHeading }}</h2>
       <p class="case-lead">{{ page.architectureSummary }}</p>
 
@@ -278,7 +278,7 @@
       </div>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" appReveal>
       <h2 class="case-h2"><span class="ed-index">03</span> {{ page.decisionsHeading }}</h2>
       <div class="decisions-grid">
         @for (decision of page.decisions; track decision.title) {
@@ -291,7 +291,7 @@
     </section>
 
     @for (section of page.sections; track section.heading; let i = $index) {
-      <section class="case-section">
+      <section class="case-section" appReveal>
         <h2 class="case-h2">
           <span class="ed-index">0{{ i + 4 }}</span> {{ section.heading }}
         </h2>
@@ -303,7 +303,7 @@
       </section>
     }
 
-    <section class="case-section">
+    <section class="case-section" appReveal>
       <h2 class="case-h2">{{ c.projectPage.stack }}</h2>
       <ul class="case-tags">
         @for (tech of page.techs; track tech) {

@@ -14,6 +14,7 @@ export const EN: SiteContent = {
     description:
       'Full stack developer in Natal, Brazil. Projects with TypeScript, Java, Spring Boot, Angular and automation.'
   },
+  proofHeading: "Problems I've already solved",
   skipLink: 'Skip to content',
   nav: {
     aria: 'Primary navigation',
@@ -28,6 +29,7 @@ export const EN: SiteContent = {
   },
   hero: {
     headline: 'Beyond the click lives code.',
+    identity: 'Jameson Henrique, full stack developer',
     titleLine1: 'Beyond',
     titleLine2: 'the click',
     titleLine3: 'lives code.',
@@ -201,6 +203,7 @@ export const EN: SiteContent = {
     educationDetail: 'Instituto Metrópole Digital (IMD/UFRN) · 2026.1 – ongoing',
     languagesLabel: 'Languages',
     languages: 'Portuguese (native) · English (intermediate) · Spanish (basic)',
+    moreLabel: 'See what I did',
     experienceHeading: 'Professional experience',
     currentBadge: 'Current',
     cvLink: 'Download résumé (PDF · PT)',

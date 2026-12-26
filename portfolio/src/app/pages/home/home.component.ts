@@ -4,13 +4,15 @@ import { AboutComponent } from '../../components/about/about.component';
 import { ContactComponent } from '../../components/contact/contact.component';
 import { HeroComponent } from '../../components/hero/hero.component';
 import { ProjectsComponent } from '../../components/projects/projects.component';
+import { ProofComponent } from '../../components/proof/proof.component';
 import { EN } from '../../content/en';
 import { PT } from '../../content/pt';
 import { SeoService } from '../../services/seo.service';
+import { RevealDirective } from '../../shared/motion.directives';
 
 @Component({
   selector: 'app-home',
-  imports: [HeroComponent, ProjectsComponent, AboutComponent, ContactComponent],
+  imports: [HeroComponent, ProjectsComponent, AboutComponent, ContactComponent, ProofComponent, RevealDirective],
   template: `
     <app-hero></app-hero>
 
@@ -26,11 +28,25 @@ import { SeoService } from '../../services/seo.service';
       </div>
     </div>
 
+    <div class="ribbon ribbon-tech" aria-hidden="true">
+      <div class="ribbon-track">
+        @for (loop of [0, 1, 2, 3]; track loop) {
+          <span>
+            @for (item of tech; track item) {
+              {{ item }} <b>✳</b>
+            }
+          </span>
+        }
+      </div>
+    </div>
+
+    <app-proof></app-proof>
+
     <section class="intro-band" aria-labelledby="intro-heading">
       <div class="ed-container intro-layout">
         <div class="ed-section-label">{{ c.intro.label }}</div>
         <div>
-          <h2 id="intro-heading" class="intro-line">
+          <h2 id="intro-heading" class="intro-line" appReveal>
             {{ c.intro.headlinePre }}<em>{{ c.intro.headlineEm }}</em
             >{{ c.intro.headlinePost }}
           </h2>
@@ -76,6 +92,27 @@ import { SeoService } from '../../services/seo.service';
     @keyframes ribbon-marquee {
       to {
         transform: translateX(-50%);
+      }
+    }
+
+    .ribbon-tech {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .ribbon-tech .ribbon-track {
+      animation-direction: reverse;
+      animation-duration: 34s;
+    }
+
+    .ribbon-tech b {
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ribbon-track {
+        animation: none;
       }
     }
 
@@ -152,6 +189,8 @@ import { SeoService } from '../../services/seo.service';
 })
 export class HomeComponent {
   readonly c = inject(ActivatedRoute).snapshot.data['lang'] === 'en' ? EN : PT;
+
+  readonly tech = ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'React', 'PostgreSQL', 'Docker', 'n8n'];
 
   constructor() {
     const route = inject(ActivatedRoute);

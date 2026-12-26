@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { I18nService } from '../../services/i18n.service';
 
 const EMAIL_ADDRESS = 'jameson.henrique.dev@gmail.com';
+import { RevealDirective } from '../../shared/motion.directives';
 
 @Component({
   selector: 'app-contact',
-  imports: [RouterLink],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })

@@ -84,8 +84,12 @@
 
 @media (min-width: 960px) {
   .work-entry-grid {
-    grid-template-columns: 0.46fr 0.54fr;
+    grid-template-columns: 0.36fr 0.64fr;
     gap: 4rem;
+  }
+
+  .work-entry:nth-of-type(even) .work-entry-grid {
+    grid-template-columns: 0.64fr 0.36fr;
   }
 
   .work-entry:nth-of-type(even) .project-note {
@@ -192,7 +196,7 @@
 .display-frame {
   display: block;
   position: relative;
-  width: min(100%, 44rem);
+  width: min(100%, 52rem);
   aspect-ratio: 16 / 10;
   border: 2px solid var(--ink);
   background: #f9f8ef;
@@ -227,7 +231,7 @@
   height: calc(100% - 2.125rem);
   display: grid;
   place-items: center;
-  padding: 1rem;
+  padding: 0.5rem;
   position: relative;
 
   img {
@@ -247,21 +251,21 @@
     .frame-body img {
       animation: project-image-in linear both;
       animation-timeline: --project-entry;
-      animation-range: entry 0% cover 37%;
+      animation-range: entry 0% entry 75%;
     }
   }
 }
 
 @keyframes project-image-in {
   from {
-    translate: 0 12%;
-    scale: 0.94;
+    translate: 0 4%;
+    scale: 0.96;
   }
 }
 
 .turn {
   display: grid;
-  width: min(100%, 44rem);
+  width: min(100%, 52rem);
   transform-style: preserve-3d;
   transition: transform 900ms cubic-bezier(0.65, 0, 0.25, 1);
 
@@ -325,5 +329,50 @@
 @media (prefers-reduced-motion: reduce) {
   .turn {
     transition: none;
+  }
+}
+
+/* Stacked chapters: each project slides over the previous one, at native scroll speed. */
+@media (min-width: 960px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .work-entry {
+    position: sticky;
+    top: var(--header-h);
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h));
+    box-shadow: 0 -18px 40px rgb(0 0 0 / 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-head h2 {
+      animation: head-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes head-drift {
+  from {
+    translate: -8% 0;
+  }
+
+  to {
+    translate: 14% 0;
+  }
+}
+
+/* Small screens: crop into the interface so it can actually be read. */
+@media (max-width: 600px) {
+  .frame-body {
+    padding: 0;
+
+    img {
+      object-fit: cover;
+      object-position: left top;
+      transform: scale(1.35);
+      transform-origin: left top;
+    }
   }
 }

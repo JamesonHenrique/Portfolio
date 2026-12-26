@@ -31,7 +31,7 @@
 }
 
 .hero-title {
-  margin: 2.25rem 0 1.25rem;
+  margin: 1.25rem 0;
   font-size: clamp(3.6rem, 9.2vw, 8.75rem);
   font-weight: 800;
   line-height: 0.86;
@@ -267,5 +267,44 @@
   from {
     translate: 0 0.23em;
     opacity: 0.35;
+  }
+}
+
+.hero-identity {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art-card {
+    animation: card-deal 800ms var(--ease-out) backwards;
+  }
+
+  .art-card[data-order='1'] {
+    animation-delay: 140ms;
+  }
+
+  .art-card[data-order='0'] {
+    animation-delay: 280ms;
+  }
+
+  .hero-asterisk {
+    display: inline-block;
+    animation: asterisk-spin 9s linear infinite;
+  }
+}
+
+@keyframes card-deal {
+  from {
+    translate: 60% -35%;
+    rotate: 18deg;
+    opacity: 0;
+  }
+}
+
+@keyframes asterisk-spin {
+  to {
+    rotate: 1turn;
   }
 }

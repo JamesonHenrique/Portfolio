@@ -5,10 +5,11 @@ import { PT } from '../../content/pt';
 import { CaseSlug, ProjectPage, SiteContent } from '../../content/types';
 import { SeoService } from '../../services/seo.service';
 
-/** Case-study dossier page (OportunizaVaga, Painel de Máquinas, Newgram). */
+/** Case-study dossier page (OportunizaVaga, Painel de Máquinas, Newgram). */ import { RevealDirective } from '../../shared/motion.directives';
+
 @Component({
   selector: 'app-project-page',
-  imports: [RouterLink],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './project-page.component.html',
   styleUrl: './project-page.component.scss'
 })

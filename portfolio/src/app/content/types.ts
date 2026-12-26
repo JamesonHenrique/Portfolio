@@ -105,6 +105,7 @@ export interface SiteContent {
   switchAria: string;
   meta: { title: string; description: string };
   skipLink: string;
+  proofHeading: string;
   nav: {
     aria: string;
     menuOpen: string;
@@ -118,6 +119,7 @@ export interface SiteContent {
   };
   hero: {
     headline: string;
+    identity: string;
     titleLine1: string;
     titleLine2: string;
     titleLine3: string;
@@ -190,6 +192,7 @@ export interface SiteContent {
     languagesLabel: string;
     languages: string;
     experienceHeading: string;
+    moreLabel: string;
     currentBadge: string;
     cvLink: string;
     experience: ExperienceItem[];

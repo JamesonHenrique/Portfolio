@@ -530,3 +530,20 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* One-shot reveal applied by appReveal. */
+.reveal-pending {
+  opacity: 0;
+  translate: 0 2.5rem;
+}
+
+.reveal-in {
+  animation: reveal-in 500ms var(--ease-out) backwards;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}

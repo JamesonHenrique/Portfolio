@@ -2,11 +2,11 @@
   <div class="ed-container">
     <div class="ed-section-label">{{ c().contact.sectionLabel }}</div>
 
-    <h2 id="contact-heading">
+    <h2 id="contact-heading" appReveal>
       {{ c().contact.headingPre }}<br /><em>{{ c().contact.headingEm }}</em>
     </h2>
 
-    <div class="outro-bar">
+    <div class="outro-bar" appReveal>
       <a class="outro-mail" [href]="'mailto:' + emailAddress">
         <strong>{{ emailAddress }}</strong>
         <span aria-hidden="true">↗</span>

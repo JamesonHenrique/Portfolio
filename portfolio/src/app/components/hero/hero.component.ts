@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CaseSlug, FlagshipProject } from '../../content/types';
 import { I18nService } from '../../services/i18n.service';
@@ -20,8 +20,26 @@ export class HeroComponent {
   readonly rotX = signal(0);
   readonly rotY = signal(0);
 
+  private autoTimer: ReturnType<typeof setInterval> | undefined;
   private pointerDown = false;
   private startX = 0;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.stopAuto());
+    afterNextRender(() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // One full turn of the deck, then it rests: motion that never ends competes with reading.
+      let steps = this.c().projects.flagships.length;
+      this.autoTimer = setInterval(() => {
+        this.next();
+        if (--steps <= 0) this.stopAuto();
+      }, 4500);
+    });
+  }
+
+  stopAuto() {
+    clearInterval(this.autoTimer);
+  }
 
   readonly activeProject = computed(() => {
     const list = this.c().projects.flagships;

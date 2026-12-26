@@ -14,6 +14,7 @@ export const PT: SiteContent = {
     title: 'Jameson Henrique | Desenvolvedor Full Stack',
     description: 'Desenvolvedor full stack em Natal. Projetos com TypeScript, Java, Spring Boot, Angular e automações.'
   },
+  proofHeading: 'O que eu já resolvi',
   skipLink: 'Pular para o conteúdo',
   nav: {
     aria: 'Navegação principal',
@@ -28,6 +29,7 @@ export const PT: SiteContent = {
   },
   hero: {
     headline: 'Além do clique tem código.',
+    identity: 'Jameson Henrique, desenvolvedor full stack',
     titleLine1: 'Além',
     titleLine2: 'do clique',
     titleLine3: 'tem código.',
@@ -201,6 +203,7 @@ export const PT: SiteContent = {
     educationDetail: 'Instituto Metrópole Digital (IMD/UFRN) · 2026.1 – cursando',
     languagesLabel: 'Idiomas',
     languages: 'Português (nativo) · Inglês (intermediário) · Espanhol (básico)',
+    moreLabel: 'Ver o que eu fiz',
     experienceHeading: 'Experiência profissional',
     currentBadge: 'Atual',
     cvLink: 'Baixar currículo em PDF',

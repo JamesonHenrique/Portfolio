@@ -1,6 +1,8 @@
 <section id="inicio" class="hero" [attr.aria-label]="c().nav.inicio">
   <div class="ed-container hero-grid">
     <div class="hero-copy">
+      <p class="hero-identity">{{ c().hero.identity }}</p>
+
       <h1 class="hero-title" [attr.aria-label]="c().hero.headline">
         <span class="line-one">{{ c().hero.titleLine1 }}</span>
         <span class="line-two">{{ c().hero.titleLine2 }}<span class="hero-asterisk" aria-hidden="true">*</span></span>
@@ -23,7 +25,7 @@
       </div>
     </div>
 
-    <div class="hero-stage">
+    <div class="hero-stage" (pointerenter)="stopAuto()" (focusin)="stopAuto()" (pointerdown)="stopAuto()">
       <div class="stage-grid" aria-hidden="true"></div>
 
       <div class="stage-caption">
