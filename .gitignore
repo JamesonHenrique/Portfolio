@@ -1,20 +1,7 @@
-node_modules/
-dist/
-.astro/
-.vercel/
-.env
-.env.*
-playwright-report/
-test-results/
-screenshots/
-lighthouse-report.*
-*.log
+# IDE settings (JetBrains/VS Code). Never commit: may contain request history with private URLs.
+.idea/
+*.iml
+
+# OS
 .DS_Store
-# Kit files must never be committed
-BRAND.md
-COPY.md
-AUDIT.md
-PROMPT_T3.md
-reference.html
-tokens.json
-.swarm/
+Thumbs.db

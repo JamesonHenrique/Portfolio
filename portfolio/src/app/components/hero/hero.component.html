@@ -1,0 +1,110 @@
+<section id="inicio" class="hero" [attr.aria-label]="c().nav.inicio">
+  <div class="ed-container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-identity">{{ c().hero.identity }}</p>
+
+      <h1 class="hero-title" [attr.aria-label]="c().hero.headline">
+        <span class="line-one">{{ c().hero.titleLine1 }}</span>
+        <span class="line-two">{{ c().hero.titleLine2 }}<span class="hero-asterisk" aria-hidden="true">*</span></span>
+        <span class="line-three">{{ c().hero.titleLine3 }}</span>
+      </h1>
+
+      <p class="hero-desc">
+        {{ c().hero.subheadPre }}<span>{{ c().hero.subheadEm }}</span
+        >{{ c().hero.subheadPost }}
+      </p>
+
+      <div class="hero-bottom">
+        <a [routerLink]="c().home" fragment="projetos" class="hero-cta">
+          <span>{{ c().hero.projectsButton }}</span>
+          <span class="round-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="/JAMESON_HENRIQUE_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link">
+          {{ c().hero.cvButton }} ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stage" (pointerenter)="stopAuto()" (focusin)="stopAuto()" (pointerdown)="stopAuto()">
+      <div class="stage-grid" aria-hidden="true"></div>
+
+      <div class="stage-caption">
+        <span class="tiny">{{ c().hero.deckCaption }}</span>
+        <span class="tiny">[ 0{{ selectedIndex() + 1 }} — 0{{ c().projects.flagships.length }} ]</span>
+      </div>
+
+      <div
+        class="hero-art"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="c().hero.panelHint"
+        [style.--tiltx.px]="tiltX()"
+        [style.--tilty.px]="tiltY()"
+        [style.--rx.deg]="rotX()"
+        [style.--ry.deg]="rotY()"
+        (keydown)="onStageKeydown($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerleave)="onPointerLeave()"
+      >
+        @for (project of c().projects.flagships; track project.slug; let i = $index) {
+          @let order = orderFor(i);
+          <article
+            class="art-card"
+            [attr.data-project]="project.slug"
+            [attr.data-order]="order"
+            [attr.aria-hidden]="order !== 0"
+          >
+            <div class="card-topline">
+              <span>{{ project.category }}</span>
+            </div>
+
+            <div
+              class="card-visual"
+              [class.tone-gold]="project.chapterTone === 'gold'"
+              [class.tone-green]="project.chapterTone === 'green'"
+              [class.tone-blue]="project.chapterTone === 'blue'"
+              [style.view-transition-name]="order === 0 ? transition.frameName(project.slug, 'hero') : null"
+            >
+              <img
+                [src]="'/' + project.image"
+                [attr.srcset]="srcset(project)"
+                sizes="(min-width: 1024px) 460px, 82vw"
+                [alt]="project.imageAlt"
+                [attr.width]="project.imageWidth"
+                [attr.height]="project.imageHeight"
+                [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+              />
+            </div>
+
+            <div class="card-footer">
+              <a
+                [routerLink]="project.page"
+                class="card-open-link"
+                [attr.tabindex]="order === 0 ? 0 : -1"
+                (click)="prepareCase(project.slug)"
+              >
+                <span
+                  class="card-name"
+                  [style.view-transition-name]="order === 0 ? transition.titleName(project.slug, 'hero') : null"
+                >
+                  {{ project.title }}
+                </span>
+                <span class="card-open-cta">{{ c().hero.openCase }} ↗</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="stage-hint">
+        <span class="stage-badge">↔ &nbsp; {{ c().hero.deckBadge }}</span>
+        <div class="stage-toolbar">
+          <button type="button" id="previousWork" [attr.aria-label]="c().hero.prevProject" (click)="prev()">←</button>
+          <button type="button" id="nextWork" [attr.aria-label]="c().hero.nextProject" (click)="next()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
