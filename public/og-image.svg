@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Além do clique</title>
+  <desc id="og-desc">Jameson Henrique — desenvolvedor full stack</desc>
+
+  <rect width="1200" height="630" fill="#F3F4F6" />
+
+  <!-- Subtle room bands along the bottom edge -->
+  <rect x="0" y="612" width="400" height="18" fill="#10402F" />
+  <rect x="400" y="612" width="400" height="18" fill="#34358F" />
+  <rect x="800" y="612" width="400" height="18" fill="#8E2C22" />
+
+  <!-- Subtle double-plane canvas motif suggesting front and back -->
+  <g transform="translate(884 188)">
+    <rect x="48" y="-36" width="180" height="220" rx="6" fill="none" stroke="#9A6F45" stroke-width="2.5" stroke-opacity="0.45" />
+    <rect x="24" y="-18" width="180" height="220" rx="6" fill="#D9CCB4" fill-opacity="0.35" stroke="#0C0E14" stroke-opacity="0.12" stroke-width="1.5" />
+    <rect x="0" y="0" width="180" height="220" rx="6" fill="#0C0E14" />
+    <rect x="18" y="18" width="144" height="8" rx="4" fill="#10402F" />
+    <rect x="18" y="38" width="104" height="8" rx="4" fill="#34358F" />
+    <rect x="18" y="58" width="76" height="8" rx="4" fill="#8E2C22" />
+    <rect x="18" y="176" width="144" height="26" rx="4" fill="#F3F4F6" fill-opacity="0.12" />
+  </g>
+
+  <!-- Main gallery typography -->
+  <text
+    x="96"
+    y="286"
+    fill="#0C0E14"
+    font-family="'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="92"
+    font-weight="600"
+    letter-spacing="-3"
+  >Além do clique</text>
+
+  <line x1="96" y1="330" x2="180" y2="330" stroke="#0C0E14" stroke-width="2" stroke-opacity="0.22" />
+
+  <text
+    x="96"
+    y="386"
+    fill="#4B5060"
+    font-family="'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="30"
+    font-weight="400"
+    letter-spacing="-0.4"
+  >Jameson Henrique — desenvolvedor full stack</text>
+</svg>

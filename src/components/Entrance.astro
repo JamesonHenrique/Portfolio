@@ -54,7 +54,7 @@ const screens = hanging.flatMap(({ variant, position }) => {
     gap: var(--space-3);
     padding: clamp(var(--space-3), 5svh, var(--space-5)) 1.25rem var(--space-5);
     text-align: center;
-    overflow-x: clip;
+    overflow: clip;
   }
 
   .entrance__headline {
@@ -132,15 +132,16 @@ const screens = hanging.flatMap(({ variant, position }) => {
 
   @media (max-width: 860px) {
     .stage {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.2fr) minmax(0, 0.9fr);
+      width: min(100%, 34rem);
     }
 
     .stage__card {
-      width: 150%;
+      width: 122%;
     }
 
     .stage__card--center {
-      width: 112%;
+      width: 108%;
     }
   }
 </style>

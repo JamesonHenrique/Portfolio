@@ -1,0 +1,49 @@
+---
+import type { SiteContent } from '../content/types';
+import { buildSeoData, serializeJsonLd } from '../lib/seo';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const seo = buildSeoData(content, Astro.site);
+const jsonLdScript = serializeJsonLd(seo.jsonLd);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<meta name="theme-color" content="#F3F4F6" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link
+  rel="preload"
+  href="/fonts/instrument-sans.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link rel="canonical" href={seo.canonical} />
+{seo.hreflangs.map((alt) => (
+  <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+))}
+<meta property="og:type" content={seo.og.type} />
+<meta property="og:site_name" content={seo.og.siteName} />
+<meta property="og:title" content={seo.og.title} />
+<meta property="og:description" content={seo.og.description} />
+<meta property="og:url" content={seo.og.url} />
+<meta property="og:locale" content={seo.og.locale} />
+<meta property="og:locale:alternate" content={seo.og.alternateLocale} />
+<meta property="og:image" content={seo.og.image} />
+<meta property="og:image:type" content={seo.og.imageType} />
+<meta property="og:image:width" content={String(seo.og.imageWidth)} />
+<meta property="og:image:height" content={String(seo.og.imageHeight)} />
+<meta property="og:image:alt" content={seo.og.imageAlt} />
+<meta name="twitter:card" content={seo.twitter.card} />
+<meta name="twitter:title" content={seo.twitter.title} />
+<meta name="twitter:description" content={seo.twitter.description} />
+<meta name="twitter:image" content={seo.twitter.image} />
+<meta name="twitter:image:alt" content={seo.twitter.imageAlt} />
+<script type="application/ld+json" set:html={jsonLdScript} />

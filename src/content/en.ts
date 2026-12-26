@@ -51,7 +51,7 @@ export const enContent: SiteContent = {
         layers: [
           {
             label: 'Watchdog',
-            detail: 'A supervisor checks every 5 minutes that everything is up',
+            detail: 'A supervisor checks that everything is up every 5 minutes',
           },
           {
             label: 'Browser',
@@ -59,7 +59,7 @@ export const enContent: SiteContent = {
           },
           {
             label: 'Memory',
-            detail: 'JSON files written with a lock',
+            detail: 'JSON files written with file locking',
           },
         ],
       },
@@ -134,22 +134,22 @@ export const enContent: SiteContent = {
     items: [
       {
         organization: 'Entre Mundos Global',
-        period: 'since Dec 2026',
-        summary: 'Planning an international careers platform, from requirements to architecture.',
+        period: 'Dec 2026 – present',
+        summary: 'Planning an international career platform, from requirements to architecture.',
       },
       {
         organization: 'Wolfacilitates C&M',
-        period: 'since Nov 2026',
-        summary: 'Looking after technology, from the internal finance system to the website.',
+        period: 'Nov 2026 – present',
+        summary: 'Overseeing technology, from the internal finance system to the website.',
       },
       {
         organization: 'Duarte e Almeida Advogados',
-        period: 'Aug to Oct 2026',
+        period: 'Aug – Oct 2026',
         summary: 'Migrated automations from Make to n8n.',
       },
       {
         organization: 'Freelance',
-        period: 'Jun and Jul 2025',
+        period: 'Jun – Jul 2025',
         summary: 'Built Painel de Máquinas for shop-floor use.',
       },
     ],

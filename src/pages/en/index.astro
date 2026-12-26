@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Entrance from '../../components/Entrance.astro';
+import Room from '../../components/Room.astro';
+import About from '../../components/About.astro';
+import Timeline from '../../components/Timeline.astro';
+import Closing from '../../components/Closing.astro';
+import { enContent } from '../../content/en';
+
+const content = enContent;
+---
+
+<BaseLayout content={content}>
+  <Header content={content} />
+  <main id="conteudo">
+    <Entrance content={content} />
+    <section id="obras" aria-label={content.works.sectionLabel}>
+      {content.works.items.map((work, index) => (
+        <Room
+          work={work}
+          turnLabel={content.works.turnLabel}
+          backLabel={content.works.backLabel}
+          noJsSummary={content.works.noJsSummary}
+          isFirst={index === 0}
+        />
+      ))}
+    </section>
+    <About content={content} />
+    <Timeline content={content} />
+  </main>
+  <Closing content={content} />
+</BaseLayout>

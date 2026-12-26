@@ -1,0 +1,29 @@
+---
+import type { SiteContent } from '../content/types';
+import Head from '../components/Head.astro';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+---
+
+<!doctype html>
+<html lang={content.htmlLang} class="no-js">
+  <head>
+    <Head content={content} />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

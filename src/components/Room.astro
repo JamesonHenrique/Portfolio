@@ -10,13 +10,13 @@ interface Props {
   isFirst?: boolean;
 }
 
-const { work, turnLabel, backLabel, noJsSummary, isFirst = false } = Astro.props;
+const { work, turnLabel, backLabel, noJsSummary } = Astro.props;
 const titleId = `title-${work.id}`;
 ---
 
 <section
   class={`room room--${work.variant}`}
-  id={isFirst ? 'obras' : work.id}
+  id={work.id}
   data-room={work.variant}
   aria-labelledby={titleId}
 >
@@ -139,7 +139,7 @@ const titleId = `title-${work.id}`;
     position: absolute;
     z-index: -1;
     inset: -30% -10%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-white) 18%, transparent), transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-white) 10%, transparent), transparent);
     pointer-events: none;
   }
 

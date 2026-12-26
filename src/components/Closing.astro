@@ -9,25 +9,27 @@ const { content } = Astro.props;
 const { closing, contact } = content;
 ---
 
-<section class="closing" id="contato" aria-labelledby="closing-title">
+<footer class="closing" id="contato" aria-labelledby="closing-title">
   <h2 class="title closing__title" id="closing-title">{closing.heading}</h2>
   <p class="lead closing__body">{closing.body}</p>
 
-  <button
-    class="button button--solid"
-    type="button"
-    data-copy-email={contact.email}
-    data-copied={closing.emailCopied}
-    data-failed={closing.emailCopyError}
-  >{closing.copyEmail}</button>
-  <p class="closing__status" data-copy-status role="status" aria-live="polite"></p>
+  <div class="closing__cta">
+    <button
+      class="button button--solid"
+      type="button"
+      data-copy-email={contact.email}
+      data-copied={closing.emailCopied}
+      data-failed={closing.emailCopyError}
+    >{closing.copyEmail}</button>
+    <p class="closing__status" data-copy-status role="status" aria-live="polite"></p>
+  </div>
 
   <ul class="closing__links">
     <li><a class="button button--quiet" href={`mailto:${contact.email}`}>{contact.email}</a></li>
     <li><a class="button button--quiet" href={contact.github} rel="me noopener">{closing.githubLabel}</a></li>
     <li><a class="button button--quiet" href={contact.linkedin} rel="me noopener">{closing.linkedinLabel}</a></li>
   </ul>
-</section>
+</footer>
 
 <style>
   .closing {
@@ -48,6 +50,12 @@ const { closing, contact } = content;
     max-width: 44ch;
     margin-bottom: var(--space-2);
     color: var(--color-ink-soft);
+  }
+
+  .closing__cta {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
   }
 
   /* The line keeps its height so the links do not jump when the message appears. */

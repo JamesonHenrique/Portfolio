@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://jamesonhenrique-portfolio.vercel.app',
+  site: 'https://jameson.peltro.studio',
   output: 'static',
   trailingSlash: 'ignore',
   i18n: {
@@ -12,6 +12,6 @@ export default defineConfig({
     },
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
 });

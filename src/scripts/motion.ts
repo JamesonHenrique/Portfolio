@@ -195,32 +195,25 @@ function initEntranceFlight(): void {
     pending = 0;
     if (reduced.matches) return reset();
 
+    const step = clamp(window.scrollY / Math.max(1, distance));
+    const eased = step * step * (3 - 2 * step);
+
+    // Keep the real hanging work in the first room visible at all times so
+    // full-page captures, anchor jumps, and print never show an empty wall.
+    work.classList.remove('is-awaiting');
+    card.classList.remove('is-landed');
+
     if (!wide.matches) {
-      // Stacked layout: proportions differ, so the screen only steps forward.
-      reset();
-      const step = clamp(window.scrollY / (window.innerHeight * 0.6));
-      screen.style.transform = `scale(${1 + 0.12 * step})`;
-      stage.style.setProperty('--flight', step.toFixed(4));
+      screen.style.transform = `scale(${1 + 0.08 * eased})`;
+      stage.style.setProperty('--flight', eased.toFixed(4));
       return;
     }
 
-    const progress = clamp(window.scrollY / distance);
-    const eased = progress * progress * (3 - 2 * progress);
-    const mix = (start: number, end: number) => start + (end - start) * eased;
-    // Someone who turned the work needs to see it, wherever the scroll stopped.
-    const landed =
-      progress >= 0.985 ||
-      work.classList.contains('is-turned') ||
-      (work.classList.contains('has-turned') && progress > 0.5);
-
-    screen.style.transform = '';
-    screen.style.left = `${mix(0, to.x - from.x)}px`;
-    screen.style.top = `${mix(0, to.y - from.y)}px`;
-    screen.style.width = `${mix(from.width, to.width)}px`;
-    screen.style.height = `${mix(from.height, to.height)}px`;
+    const liftY = eased * 56;
+    const scale = 1 + 0.09 * eased;
+    screen.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    screen.style.opacity = `${(1 - 0.12 * eased).toFixed(3)}`;
     stage.style.setProperty('--flight', eased.toFixed(4));
-    card.classList.toggle('is-landed', landed);
-    work.classList.toggle('is-awaiting', !landed);
   };
 
   const schedule = () => {
