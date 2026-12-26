@@ -1,0 +1,29 @@
+# Ownership
+
+- **Coordinator / Design (Claude)**:
+  - `src/styles/global.css`
+  - `src/components/Header.astro`
+  - `src/components/Entrance.astro`
+  - `src/components/WorkCard.astro`
+  - `src/components/Room.astro`
+  - `src/components/About.astro`
+  - `src/components/Timeline.astro`
+  - `src/components/Closing.astro`
+  - `src/scripts/motion.ts`
+- **Engineering (GPT / OpenCode)**:
+  - `src/lib/seo.ts`
+  - `src/components/Head.astro`
+  - `src/layouts/BaseLayout.astro`
+  - `src/pages/index.astro`
+  - `src/pages/en/index.astro`
+  - `public/favicon.svg`
+  - `public/robots.txt`
+  - `public/og-image.svg`
+  - `playwright.config.ts`
+  - `tests/portfolio.spec.ts`
+  - `.github/workflows/ci.yml`
+- **Shared read-only contracts** (changes require coordinator merge):
+  - `src/content/types.ts`, `src/content/pt.ts`, `src/content/en.ts`
+  - `src/styles/tokens.css`
+  - `public/fonts/*`, `public/img/*`
+- **Independent Review (Gemini)**: read-only, no code edits.
