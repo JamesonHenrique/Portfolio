@@ -272,7 +272,7 @@ test('The homepage shows professional experience and removes inspection controls
   await navigation.getByRole('link', { name: 'Experiência' }).click();
   await expect(page).toHaveURL('/#experiencia');
   const experience = page.getByRole('region', { name: 'Experiência profissional' });
-  await expect(experience.getByRole('listitem')).toHaveCount(4);
+  await expect(experience.locator('ol > li')).toHaveCount(4);
   await expect(experience.getByRole('heading', { name: 'Entre Mundos Global' })).toBeVisible();
   await expect(experience.getByRole('heading', { name: 'Wolfacilitates C&M' })).toBeVisible();
   await expect(experience.getByRole('heading', { name: 'Duarte e Almeida Advogados' })).toBeVisible();

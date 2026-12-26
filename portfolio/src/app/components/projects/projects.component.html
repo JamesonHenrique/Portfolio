@@ -22,7 +22,7 @@
       <div class="ed-container work-entry-grid">
         <div class="project-note">
           <div class="project-index">
-            <span>{{ c().projectPage.caseLabel | uppercase }} / 0{{ i + 1 }}</span>
+            <span>{{ c().projectPage.caseLabel | uppercase }}</span>
             <span>{{ project.category }}</span>
           </div>
 
@@ -61,29 +61,55 @@
         </div>
 
         <div class="project-display">
-          <a
-            [routerLink]="project.page"
-            class="display-frame"
-            [attr.aria-label]="c().projects.readCase + ': ' + project.title"
-            [style.view-transition-name]="transition.frameName(project.slug, 'chapter')"
-            (click)="prepareCase(project.slug)"
+          <div class="turn" [class.is-turned]="turned().has(project.slug)">
+            <a
+              [attr.inert]="turned().has(project.slug) ? '' : null"
+              [routerLink]="project.page"
+              class="display-frame"
+              [attr.aria-label]="c().projects.readCase + ': ' + project.title"
+              [style.view-transition-name]="transition.frameName(project.slug, 'chapter')"
+              (click)="prepareCase(project.slug)"
+            >
+              <div class="frame-top">
+                <span>{{ project.title }} · {{ project.frameTag }}</span>
+              </div>
+              <div class="frame-body">
+                <img
+                  loading="lazy"
+                  [src]="'/' + project.image"
+                  [attr.srcset]="srcset(project)"
+                  sizes="(min-width: 1024px) 680px, 92vw"
+                  [alt]="project.imageAlt"
+                  [attr.width]="project.imageWidth"
+                  [attr.height]="project.imageHeight"
+                />
+              </div>
+            </a>
+            <div class="turn-back" [attr.inert]="turned().has(project.slug) ? null : ''">
+              <p>{{ project.decision }}</p>
+              <ul>
+                @for (tech of project.techs; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="turn-button"
+            [attr.aria-pressed]="turned().has(project.slug)"
+            (click)="turn(project.slug)"
           >
-            <div class="frame-top">
-              <span>{{ c().projects.proofPrefix }} 0{{ i + 1 }}</span>
-              <span>{{ project.title }} · {{ project.frameTag }}</span>
-            </div>
-            <div class="frame-body">
-              <img
-                loading="lazy"
-                [src]="'/' + project.image"
-                [attr.srcset]="srcset(project)"
-                sizes="(min-width: 1024px) 680px, 92vw"
-                [alt]="project.imageAlt"
-                [attr.width]="project.imageWidth"
-                [attr.height]="project.imageHeight"
-              />
-            </div>
-          </a>
+            {{
+              turned().has(project.slug)
+                ? c().lang === 'pt'
+                  ? 'Voltar para a frente'
+                  : 'Back to front'
+                : c().lang === 'pt'
+                  ? 'Virar a obra'
+                  : 'Turn it over'
+            }}
+          </button>
         </div>
       </div>
     </section>

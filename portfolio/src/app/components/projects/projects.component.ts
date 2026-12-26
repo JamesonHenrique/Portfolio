@@ -1,5 +1,5 @@
 import { UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CaseSlug, FlagshipProject } from '../../content/types';
 import { I18nService } from '../../services/i18n.service';
@@ -14,6 +14,16 @@ import { TransitionService } from '../../services/transition.service';
 export class ProjectsComponent {
   readonly c = inject(I18nService).content;
   readonly transition = inject(TransitionService);
+
+  readonly turned = signal<ReadonlySet<CaseSlug>>(new Set());
+
+  turn(slug: CaseSlug) {
+    this.turned.update((current) => {
+      const next = new Set(current);
+      if (!next.delete(slug)) next.add(slug);
+      return next;
+    });
+  }
 
   prepareCase(slug: CaseSlug) {
     this.transition.prepare(slug, 'chapter');

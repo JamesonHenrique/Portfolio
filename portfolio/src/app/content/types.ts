@@ -44,6 +44,7 @@ export interface ExperienceItem {
   organization: string;
   context: string;
   summary: string;
+  results?: { value: string; label: string }[];
   highlights: string[];
   stack: string[];
   current?: boolean;

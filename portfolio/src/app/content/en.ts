@@ -10,9 +10,9 @@ export const EN: SiteContent = {
   switchLabel: 'PT',
   switchAria: 'Ler em português',
   meta: {
-    title: 'Jameson Henrique | Full Stack Software Engineer',
+    title: 'Jameson Henrique | Full Stack Developer',
     description:
-      'Full Stack Software Engineer & Solutions Architect at Entre Mundos Global and Technology Lead at Wolfacilitates C&M. Pursuing a B.S. in Information Technology at IMD/UFRN, focused on TypeScript, Java, Spring Boot, Angular, Next.js and automation.'
+      'Full stack developer in Natal, Brazil. Projects with TypeScript, Java, Spring Boot, Angular and automation.'
   },
   skipLink: 'Skip to content',
   nav: {
@@ -37,7 +37,7 @@ export const EN: SiteContent = {
     subheadPost: ' — APIs, automations and digital products.',
     projectsButton: 'View selected work',
     cvButton: 'Resume (PDF · PT)',
-    deckCaption: 'Portfolio in three proofs',
+    deckCaption: 'Three projects',
     deckBadge: 'Switch work',
     prevProject: 'Previous project',
     nextProject: 'Next project',
@@ -60,14 +60,14 @@ export const EN: SiteContent = {
   projects: {
     index: '02',
     kicker: 'Selected work',
-    sectionLabel: '02 / Selected work',
+    sectionLabel: 'Selected work',
     title: 'In production.',
     headingTop: 'In',
     headingEm: 'production.',
-    lead: 'Three projects. Three different problems. Deeper context inside each case — less noise here.',
+    lead: 'Three projects, three different problems. Turn each one over to see what is behind it.',
     decisionLabel: 'Technical decision',
     readCase: 'Read case study',
-    proofPrefix: 'JH / PROOF',
+    proofPrefix: '',
     viewCode: 'View on GitHub',
     privateLabel: 'Client work · View scope',
     demo: 'Live demo',
@@ -92,7 +92,7 @@ export const EN: SiteContent = {
         decision:
           'Idempotent 5-minute cron supervisor with exclusive file locking and durable JSON state kept strictly outside the model session.',
         focusLine: 'PROJECT FOCUS / DURABLE STATE · RETRIES · MONITORING',
-        frameTag: 'NOT A MOCKUP',
+        frameTag: 'DEMO',
         chapterTone: 'gold',
         techs: ['Python', 'Shell', 'Node.js', 'Chrome (CDP)', 'LLMs', 'GitHub Actions'],
         image: 'oportunizavaga_print.webp',
@@ -180,7 +180,7 @@ export const EN: SiteContent = {
   about: {
     index: '03',
     kicker: 'Who builds it',
-    sectionLabel: '03 / Who builds it',
+    sectionLabel: 'Who builds it',
     title: 'I build software. No mystery.',
     headingPre: 'I build',
     headingEm: 'software.',
@@ -211,7 +211,7 @@ export const EN: SiteContent = {
         organization: 'Entre Mundos Global',
         context: 'Remote · Ireland',
         summary:
-          'During discovery for an international careers platform, I audited the prototypes and repository, caught a mismatch between one-off sales and annual credit packages before implementation, and designed the architecture for six product areas.',
+          'During discovery for an international careers platform, I audited the prototypes and repository, caught a contradiction in the sales model before implementation, and designed the architecture for six product areas.',
         highlights: [
           'Gathered requirements with the founders and identified gaps in authentication, payments, credit tracking, and document management.',
           'Specified a modular architecture with role-based access for four profiles and LGPD/GDPR guidelines.'
@@ -238,6 +238,7 @@ export const EN: SiteContent = {
         context: 'Remote',
         summary:
           'To support consulting operations, executive reporting, and the company’s public website, I shipped Domus Lupi v2, Wolfacilitates Panorama, and wolfacilitates.com. Domus Lupi v2 runs six financial engines that calculate in integer cents and generates A4 PDF reports and QR cards.',
+        results: [{ value: '6', label: 'cent-precise financial engines in production' }],
         highlights: [
           'Protected access and data with mandatory TOTP MFA, Argon2id, AES-GCM, RBAC, anti-IDOR controls, and LGPD audit trails.',
           'Deployed Domus Lupi v2 on a Docker and Caddy VPS with Cloudflare WAF/Tunnel/R2 and shipped the official website in Astro.'
@@ -291,6 +292,11 @@ export const EN: SiteContent = {
         context: 'LegalOps · Technology Department',
         summary:
           'To reduce rework in legal integrations, I audited 57 scenarios (~7,300 runs/month), migrated and validated 30 workflows from Make to n8n Cloud, and removed 136 secrets. The work eliminated about five manual rework tasks per week.',
+        results: [
+          { value: '136', label: 'secrets removed from inside the workflows' },
+          { value: '30', label: 'workflows migrated from Make to n8n and validated' },
+          { value: '~5', label: 'fewer manual rework cases per week' }
+        ],
         highlights: [
           'Used Python and Node.js to migrate and validate workflows connecting customer support, CRM, electronic signatures, and legal software.',
           'While auditing 30–40 court filings daily, I diagnosed why only 100 of 828 records were read, mapped the query across nine pages, and identified the HTTP 429 rate limit.',
@@ -319,6 +325,7 @@ export const EN: SiteContent = {
         context: 'Client engagement · Factory floor',
         summary:
           'To speed up troubleshooting on the factory floor, I built a dashboard that centralizes real-time machine status. The client adopted it and cut diagnosis time by about 40%.',
+        results: [{ value: '40%', label: 'faster machine diagnosis' }],
         highlights: ['Grouped machines by status: running, stopped, under maintenance, or without an operator.'],
         stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MongoDB']
       }
@@ -406,7 +413,7 @@ export const EN: SiteContent = {
   contact: {
     index: '04',
     kicker: 'Next conversation',
-    sectionLabel: '04 / Next conversation',
+    sectionLabel: 'Next conversation',
     title: 'Got something to solve?',
     headingPre: 'Got something',
     headingEm: 'to solve?',

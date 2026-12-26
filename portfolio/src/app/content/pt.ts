@@ -11,9 +11,8 @@ export const PT: SiteContent = {
   switchLabel: 'EN',
   switchAria: 'Read in English',
   meta: {
-    title: 'Jameson Henrique | Engenheiro de Software Full Stack',
-    description:
-      'Engenheiro de Software Full Stack e Arquiteto de Soluções na Entre Mundos Global e Responsável por Tecnologia na Wolfacilitates C&M. Cursa BTI no IMD/UFRN, com base em TypeScript, Java, Spring Boot, Angular, Next.js e automações.'
+    title: 'Jameson Henrique | Desenvolvedor Full Stack',
+    description: 'Desenvolvedor full stack em Natal. Projetos com TypeScript, Java, Spring Boot, Angular e automações.'
   },
   skipLink: 'Pular para o conteúdo',
   nav: {
@@ -38,7 +37,7 @@ export const PT: SiteContent = {
     subheadPost: ' — APIs, automações e produtos digitais.',
     projectsButton: 'Ver trabalhos selecionados',
     cvButton: 'Currículo PDF',
-    deckCaption: 'Portfólio em três provas',
+    deckCaption: 'Três projetos',
     deckBadge: 'Troque o trabalho',
     prevProject: 'Projeto anterior',
     nextProject: 'Próximo projeto',
@@ -61,14 +60,14 @@ export const PT: SiteContent = {
   projects: {
     index: '02',
     kicker: 'Seleção de trabalhos',
-    sectionLabel: '02 / Seleção de trabalhos',
+    sectionLabel: 'Seleção de trabalhos',
     title: 'Em produção.',
     headingTop: 'Em',
     headingEm: 'produção.',
-    lead: 'Três projetos. Três problemas diferentes. Mais para explorar dentro de cada caso — menos texto aqui.',
+    lead: 'Três projetos e três problemas diferentes. Vire cada um para ver o que há por trás.',
     decisionLabel: 'Decisão técnica',
     readCase: 'Ler estudo de caso',
-    proofPrefix: 'JH / PROOF',
+    proofPrefix: '',
     viewCode: 'Ver no GitHub',
     privateLabel: 'Projeto de cliente · Ver escopo',
     demo: 'Ver demo',
@@ -93,7 +92,7 @@ export const PT: SiteContent = {
         decision:
           'Supervisor idempotente via cron a cada 5 minutos com trava exclusiva de arquivo e estado durável em JSON fora da sessão do modelo.',
         focusLine: 'FOCO DO PROJETO / ESTADO DURÁVEL · RETENTATIVAS · MONITORAMENTO',
-        frameTag: 'NÃO É MOCKUP',
+        frameTag: 'DEMO',
         chapterTone: 'gold',
         techs: ['Python', 'Shell', 'Node.js', 'Chrome (CDP)', 'LLMs', 'GitHub Actions'],
         image: 'oportunizavaga_print.webp',
@@ -181,7 +180,7 @@ export const PT: SiteContent = {
   about: {
     index: '03',
     kicker: 'Quem faz',
-    sectionLabel: '03 / Quem faz',
+    sectionLabel: 'Quem faz',
     title: 'Eu faço software. Sem mistério.',
     headingPre: 'Eu faço',
     headingEm: 'software.',
@@ -212,7 +211,7 @@ export const PT: SiteContent = {
         organization: 'Entre Mundos Global',
         context: 'Remoto · Irlanda',
         summary:
-          'No Discovery da plataforma de carreiras internacionais, auditei protótipos e o repositório, identifiquei antes da implementação a divergência entre venda avulsa e pacotes anuais com créditos e defini a arquitetura de seis frentes de produto.',
+          'No Discovery da plataforma de carreiras internacionais, auditei protótipos e o repositório, identifiquei antes da implementação uma contradição no modelo de venda e defini a arquitetura de seis frentes de produto.',
         highlights: [
           'Levantei requisitos com os fundadores e mapeei lacunas de autenticação, pagamentos, controle de créditos e gestão documental.',
           'Especifiquei uma arquitetura modular com RBAC para quatro perfis e diretrizes LGPD/GDPR.'
@@ -239,6 +238,7 @@ export const PT: SiteContent = {
         context: 'Remoto',
         summary:
           'Para apoiar a operação e a diretoria da consultoria, publiquei Domus Lupi v2, Wolfacilitates Panorama e wolfacilitates.com. O Domus Lupi v2 opera com seis motores financeiros em centavos, relatórios PDF A4 e cartões QR.',
+        results: [{ value: '6', label: 'motores financeiros em centavos, em produção' }],
         highlights: [
           'Protegi o acesso e os dados com MFA TOTP obrigatório, Argon2id, AES-GCM, RBAC, controles anti-IDOR e auditoria LGPD.',
           'Publiquei o Domus Lupi v2 em VPS com Docker e Caddy, Cloudflare WAF/Tunnel/R2, e entreguei o site institucional em Astro.'
@@ -292,6 +292,11 @@ export const PT: SiteContent = {
         context: 'LegalOps · Departamento de Tecnologia',
         summary:
           'Para reduzir retrabalho nas integrações jurídicas, auditei 57 cenários (~7.300 execuções/mês), migrei e validei 30 fluxos Make → n8n Cloud e removi 136 segredos. A iniciativa eliminou cerca de cinco retrabalhos manuais por semana.',
+        results: [
+          { value: '136', label: 'segredos removidos de dentro dos fluxos' },
+          { value: '30', label: 'fluxos migrados do Make para o n8n e validados' },
+          { value: '~5', label: 'retrabalhos manuais a menos por semana' }
+        ],
         highlights: [
           'Usei Python e Node.js para migrar e validar fluxos que conectavam atendimento, CRM, assinatura eletrônica e gestão jurídica.',
           'Na auditoria diária de 30–40 protocolos, diagnostiquei a leitura de apenas 100 de 828 registros, mapeei a consulta em nove páginas e identifiquei o limite HTTP 429.',
@@ -320,6 +325,7 @@ export const PT: SiteContent = {
         context: 'Projeto sob demanda · Chão de fábrica',
         summary:
           'Para agilizar o diagnóstico no chão de fábrica, desenvolvi um painel que centraliza os estados das máquinas em tempo real. Com o painel em uso, o cliente reduziu o tempo de diagnóstico em cerca de 40%.',
+        results: [{ value: '40%', label: 'mais agilidade no diagnóstico de máquinas' }],
         highlights: ['Organizei a visualização por equipamento em operação, parado, em manutenção ou sem operador.'],
         stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'MongoDB']
       }
@@ -407,7 +413,7 @@ export const PT: SiteContent = {
   contact: {
     index: '04',
     kicker: 'Próxima conversa',
-    sectionLabel: '04 / Próxima conversa',
+    sectionLabel: 'Próxima conversa',
     title: 'Tem algo pra resolver?',
     headingPre: 'Tem algo',
     headingEm: 'pra resolver?',
