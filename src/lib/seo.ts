@@ -9,10 +9,10 @@ export const PUBLIC_LOCATION = {
   addressCountry: 'BR',
 } as const;
 
-export const OG_IMAGE_PATH = '/og-image.svg';
+export const OG_IMAGE_PATH = '/og-image.png';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_TYPE = 'image/svg+xml';
+export const OG_IMAGE_TYPE = 'image/png';
 
 export interface HreflangLink {
   readonly hreflang: string;
