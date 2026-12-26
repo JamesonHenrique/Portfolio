@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ORIGIN = 'https://jamesonhenrique-portfolio.vercel.app';
+const ORIGIN = 'https://jameson.peltro.studio';
 const EMAIL = 'jameson.henrique.dev@gmail.com';
 
 const CASE_STUDIES = [

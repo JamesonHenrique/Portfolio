@@ -1,7 +1,7 @@
 export type Lang = 'pt' | 'en';
 
 /** Public origin, used for canonical/hreflang/og:url. */
-export const SITE_ORIGIN = 'https://jamesonhenrique-portfolio.vercel.app';
+export const SITE_ORIGIN = 'https://jameson.peltro.studio';
 
 export type CaseSlug = 'oportunizavaga' | 'painel-de-maquinas' | 'newgram';
 
